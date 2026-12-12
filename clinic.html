@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>קליניקה v7.0</title>
+<title>קליניקה v7.1</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -1050,7 +1050,7 @@ body[data-scr=new-appointment] .bnav{visibility:hidden}
   .nl-cal[data-v=month] #nl-dh{grid-column:2;grid-row:1;margin:4px 0 12px}
   .nl-cal[data-v=month] #nl-list{grid-column:2;grid-row:2}
   .nl-cal[data-v=month] #nl-acts{grid-column:2;grid-row:3}
-  .nl-cal[data-v=month] .nl-b{display:none}.nl-cal[data-v=month] #nl-next{display:none}
+  .nl-cal[data-v=month] .nl-b{grid-column:2;grid-row:4;align-self:start;margin-top:4px}.nl-cal[data-v=month] #nl-mini,.nl-cal[data-v=month] #nl-next{display:none}
   .nl-cal[data-v=month] #nl-list .pav{display:none}
   .nl-cal[data-v=month] #nl-list .nl-ap{padding:12px 14px 12px 4px;gap:4px}
   .nl-cal[data-v=month] #nl-list .nl-ap.now{flex-wrap:wrap}.nl-cal[data-v=month] #nl-list .nl-ap.now .nl-go{flex:1 0 calc(100% - 8px);margin:10px 0 0 8px;order:3}
@@ -1116,7 +1116,7 @@ body[data-scr=new-appointment] .bnav{visibility:hidden}
 <!-- Login -->
 <div id="lview" class="login-sc">
   <img src="logo_long.png" alt="Rony Osteopath D.O" style="max-width:270px;width:82%;height:auto;mix-blend-mode:multiply;margin-bottom:16px"/>
-  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v7.0</span></div>
+  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v7.1</span></div>
   <div style="font-size:13px;color:var(--tm);margin-bottom:30px;line-height:1.6">ניהול מטופלים ותורים</div>
   <!-- Google Identity Services button (primary) — returns the ID token to this page directly,
        so it works on iPhone Safari without the cross-domain firebaseapp.com hop. -->
@@ -1135,7 +1135,7 @@ body[data-scr=new-appointment] .bnav{visibility:hidden}
   <div class="hdr">
     <div class="hlogo">
       <div class="hicon"><img src="icon-192.png" alt="לוגו הקליניקה"/></div>
-      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v7.0</span></div><div class="hsub" id="uname">...</div></div>
+      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v7.1</span></div><div class="hsub" id="uname">...</div></div>
     </div>
     <div class="hacts">
       <button class="hb" id="hb-newpt"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>מטופל</button>
@@ -5602,10 +5602,10 @@ var impRow=imp.parentNode;imp.removeAttribute('style');imp.className='btn bs';im
 var vv=el('div','nl-ver');$('screen-settings').appendChild(vv);
 
 /* ---------- calendar ---------- */
-var view='day';try{view=localStorage.getItem('nl_view')||'day';}catch(e){}
+var view='month'; // the main view; day and week are one tap away
 var cs=$('screen-calendar'),cal=el('div','nl-cal');
 cal.innerHTML='<div class="nl-h nl-calh"><div class="g"><h1 id="nl-t"></h1><p id="nl-s"></p></div><button class="nl-btn" id="nl-today">היום</button>'+
-  '<div class="nl-seg" role="tablist"><button data-v="day">יום</button><button data-v="week">שבוע</button><button data-v="month">חודש</button></div></div>'+
+  '<div class="nl-seg" role="tablist"><button data-v="month">חודש</button><button data-v="week">שבוע</button><button data-v="day">יום</button></div></div>'+
   '<div class="nl-cols"><div class="nl-a"><div id="nl-strip"></div><div id="nl-grid"></div><div id="nl-dh"></div><div id="nl-list"></div><div id="nl-acts"></div><div id="nl-next"></div></div>'+
   '<div class="nl-b"><div class="card" id="nl-mini"></div><div id="nl-todo"></div><div class="card" id="nl-debts"></div></div></div>';
 var oldCal=cs.firstElementChild;oldCal.style.display='none';cs.appendChild(cal);
@@ -5616,7 +5616,7 @@ $('dpadd-btn').innerHTML=ic('calplus')+'תור ביום הזה';$('dpedit-hours-
 $('dpadd-btn').className=$('dpedit-hours-btn').className='nl-btn';$('dpedit-hours-btn').removeAttribute('style');
 $('nl-acts').appendChild($('dpadd-btn'));$('nl-acts').appendChild($('dpedit-hours-btn'));
 cal.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){
-  view=b.dataset.v;try{localStorage.setItem('nl_view',view);}catch(e){}
+  view=b.dataset.v;
   navDate=new Date(selDate);renderCal();cs.scrollTop=0;};});
 $('nl-today').onclick=function(){selDate=ltoday();navDate=ltoday();renderCal();};
 
