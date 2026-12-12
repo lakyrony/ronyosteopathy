@@ -1,4 +1,4 @@
-const CACHE='clinic-v4.12';
+const CACHE='clinic-v4.13';
 const FILES=['/clinic.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}));

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>קליניקה v6.27</title>
+<title>קליניקה v6.28</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -222,6 +222,21 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
 .fl{font-size:11px;font-weight:700;color:var(--tm);margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:0.4px}
 .fi,.fsl,.ftx{width:100%;padding:9px 12px;border:1.5px solid var(--bd);border-radius:var(--rmd);font-family:'Heebo',sans-serif;font-size:13px;background:var(--sf);color:var(--tp);outline:none;direction:rtl}
 .fi:focus,.fsl:focus,.ftx:focus{border-color:var(--ac)}
+/* Searchable patient picker (new appointment) */
+.ptp{position:relative}
+.ptp .fi{padding-left:38px}
+.ptp.picked .fi{border-color:var(--ac);background:var(--g50);font-weight:600}
+.ptp-x{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:none;color:var(--tm);font-size:15px;cursor:pointer;display:none}
+.ptp.has-text .ptp-x{display:block}
+.ptp-list{position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:60;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rmd);box-shadow:0 10px 28px rgba(60,40,20,0.20);max-height:270px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.ptp.open .ptp-list{display:block}
+.ptp-row{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-bottom:1px solid var(--bdl);cursor:pointer}
+.ptp-row:last-child{border-bottom:none}
+.ptp-row.hl{background:var(--g50)}
+.ptp-nm{flex:1;min-width:0;font-size:14px;font-weight:500}
+.ptp-nm mark{background:var(--a100);color:inherit;border-radius:3px}
+.ptp-ph{font-size:12px;color:var(--tm);direction:ltr;flex-shrink:0}
+.ptp-none{padding:13px;font-size:13px;color:var(--tm);text-align:center}
 .ftx{min-height:70px;resize:vertical}
 /* Chips */
 .chips{display:flex;gap:5px;flex-wrap:wrap}
@@ -623,7 +638,7 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
 <!-- Login -->
 <div id="lview" class="login-sc">
   <img src="logo_long.png" alt="Rony Osteopath D.O" style="max-width:270px;width:82%;height:auto;mix-blend-mode:multiply;margin-bottom:16px"/>
-  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v6.27</span></div>
+  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v6.28</span></div>
   <div style="font-size:13px;color:var(--tm);margin-bottom:30px;line-height:1.6">ניהול מטופלים ותורים</div>
   <!-- Google Identity Services button (primary) — returns the ID token to this page directly,
        so it works on iPhone Safari without the cross-domain firebaseapp.com hop. -->
@@ -642,7 +657,7 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
   <div class="hdr">
     <div class="hlogo">
       <div class="hicon"><img src="icon-192.png" alt="לוגו הקליניקה"/></div>
-      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v6.27</span></div><div class="hsub" id="uname">...</div></div>
+      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v6.28</span></div><div class="hsub" id="uname">...</div></div>
     </div>
     <div class="hacts">
       <button class="hb" id="hb-newpt"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>מטופל</button>
@@ -970,7 +985,12 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
         <div class="ct">קביעת תור חדש</div>
         <div class="fm">
           <label class="fl">מטופל *</label>
-          <select class="fsl" id="na-pt"></select>
+          <input type="hidden" id="na-pt"/>
+          <div class="ptp" id="na-ptp">
+            <input class="fi" id="na-pt-q" type="text" placeholder="הקלד/י שם או טלפון..." autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="na-pt-list" aria-autocomplete="list" aria-label="חיפוש מטופל"/>
+            <button type="button" class="ptp-x" id="na-pt-x" aria-label="ניקוי הבחירה">✕</button>
+            <div class="ptp-list" id="na-pt-list" role="listbox"></div>
+          </div>
           <button type="button" id="na-new-pt-btn" style="margin-top:6px;background:none;border:1px dashed var(--ac);border-radius:var(--rsm);padding:5px 12px;font-size:12px;font-weight:600;color:var(--ac);cursor:pointer;font-family:'Heebo',sans-serif;width:100%;">＋ מטופל חדש שאינו ברשימה</button>
           <div id="na-new-pt-wrap" style="display:none;margin-top:8px;background:var(--g50);border:1px solid var(--g200);border-radius:var(--rmd);padding:12px 13px;">
             <div style="font-size:11px;font-weight:700;color:var(--ac);margin-bottom:9px;text-transform:uppercase;letter-spacing:0.5px;">הוספת מטופל מהירה</div>
@@ -4272,10 +4292,8 @@ async function addQuickPatient(){
   var p={id:String(Date.now()),name:name,phone:phone,age:'',problem:'',price:cfg.price||350,color:(window.pts||[]).length%4,patType:_naPatType,treatType:'single',series:null,treatments:[]};
   window.pts=[...(window.pts||[]),p];
   await window.fbSaveP(p);
-  // Rebuild select and pick new patient
-  var sel=document.getElementById('na-pt');
-  sel.innerHTML='<option value="">בחר מטופל...</option>'+(window.pts||[]).sort(function(a,b){return a.name.localeCompare(b.name,'he');}).map(function(pt){return '<option value="'+pt.id+'">'+pt.name+(pt.patType==='baby'?' 👶':'')+'</option>';}).join('');
-  sel.value=p.id;
+  // Pick the new patient
+  naPickPt(p.id);
   // Hide the mini form
   document.getElementById('na-new-pt-wrap').style.display='none';
   document.getElementById('na-new-pt-btn').style.display='block';
@@ -4285,13 +4303,109 @@ async function addQuickPatient(){
   btn.disabled=false;btn.textContent='הוסף וקבע תור';
 }
 
+// ---- SEARCHABLE PATIENT PICKER (new appointment) ----
+// #na-pt (hidden) holds the chosen patient id; #na-pt-q is what the therapist types.
+// Editing the text after a choice clears the id, so an appointment can never be saved
+// for a patient other than the one shown in the field.
+var _naHl=0,_naRows=[];
+function naEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function naNorm(t){return String(t||'').toLowerCase().replace(/["'`׳״’]/g,'').replace(/[-־]/g,' ').replace(/\s+/g,' ').trim();}
+// Every typed word must start a word of the name (or the parents' name); digits match the phone.
+// Returns 0 = no match, higher = better (first name match first).
+function naScore(p,q){
+  if(!q)return 1;
+  var digits=q.replace(/\D/g,'');
+  if(digits&&digits.length===q.replace(/\s/g,'').length)
+    return (String(p.phone||'').replace(/\D/g,'').indexOf(digits)>=0||normPhone(p.phone).indexOf(digits.replace(/^0/,''))>=0)?1:0;
+  var nm=naNorm(p.name),all=(nm+' '+naNorm(p.parentsName)).split(' ');
+  var ok=q.split(' ').every(function(w){return all.some(function(x){return x.indexOf(w)===0;});});
+  if(ok)return nm.indexOf(q)===0?3:2;
+  return nm.indexOf(q)>=0?1:0;
+}
+function naMark(name,q){
+  var raw=String(name||''),w=(q||'').split(' ')[0];
+  var i=w?raw.toLowerCase().indexOf(w):-1;
+  if(i<0)return naEsc(raw);
+  return naEsc(raw.slice(0,i))+'<mark>'+naEsc(raw.slice(i,i+w.length))+'</mark>'+naEsc(raw.slice(i+w.length));
+}
+function naRenderList(){
+  var q=naNorm(document.getElementById('na-pt-q').value);
+  var list=document.getElementById('na-pt-list');
+  _naRows=(window.pts||[]).map(function(p){return {p:p,s:naScore(p,q)};}).filter(function(x){return x.s>0;})
+    .sort(function(a,b){return b.s-a.s||String(a.p.name||'').localeCompare(String(b.p.name||''),'he');}).map(function(x){return x.p;});
+  _naHl=0;
+  if(!_naRows.length){
+    var typed=document.getElementById('na-pt-q').value.trim();
+    list.innerHTML='<div class="ptp-none">לא נמצא מטופל מתאים</div>'+
+      (typed&&!/^[\d\s+-]+$/.test(typed)?'<div class="ptp-row" data-new="1"><div class="ptp-nm" style="color:var(--ac);font-weight:700;">＋ הוספת "'+naEsc(typed)+'" כמטופל חדש</div></div>':'');
+  }else{
+    list.innerHTML=_naRows.map(function(p,i){
+      return '<div class="ptp-row'+(i===0&&q?' hl':'')+'" role="option" data-i="'+i+'"><div class="pav '+avCls(p)+'" style="'+avSz(30)+'">'+naEsc(String(p.name||'?').charAt(0))+'</div>'+
+        '<div class="ptp-nm">'+naMark(p.name,q)+(p.patType==='baby'?' 👶':'')+'</div><div class="ptp-ph">'+naEsc(p.phone||'')+'</div></div>';
+    }).join('');
+  }
+  list.scrollTop=0;
+}
+function naOpenList(open){
+  document.getElementById('na-ptp').classList.toggle('open',open);
+  document.getElementById('na-pt-q').setAttribute('aria-expanded',open?'true':'false');
+  if(open)naRenderList();
+}
+function naPickPt(id){
+  var p=id?findP(id):null;
+  document.getElementById('na-pt').value=p?String(p.id):'';
+  document.getElementById('na-pt-q').value=p?p.name+(p.patType==='baby'?' 👶':''):'';
+  var w=document.getElementById('na-ptp');
+  w.classList.toggle('picked',!!p);w.classList.toggle('has-text',!!p);
+  naOpenList(false);
+}
+function naInitPicker(){
+  var q=document.getElementById('na-pt-q'),w=document.getElementById('na-ptp'),list=document.getElementById('na-pt-list');
+  q.addEventListener('focus',function(){
+    if(document.getElementById('na-pt').value)q.select(); // already chosen → typing replaces it
+    else naOpenList(true);
+  });
+  q.addEventListener('click',function(){if(!w.classList.contains('open')&&!document.getElementById('na-pt').value)naOpenList(true);});
+  q.addEventListener('input',function(){
+    document.getElementById('na-pt').value='';
+    w.classList.remove('picked');w.classList.toggle('has-text',!!q.value);
+    naOpenList(true);
+  });
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){naOpenList(false);return;}
+    if(!w.classList.contains('open')||!_naRows.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      var rows=list.querySelectorAll('.ptp-row');
+      var cur=list.querySelector('.hl');
+      if(cur)_naHl=Math.max(0,Math.min(rows.length-1,_naHl+(e.key==='ArrowDown'?1:-1)));
+      rows.forEach(function(r,i){r.classList.toggle('hl',i===_naHl);});
+      rows[_naHl].scrollIntoView({block:'nearest'});
+    }else if(e.key==='Enter'&&list.querySelector('.hl')){e.preventDefault();naPickPt(_naRows[_naHl].id);q.blur();}
+  });
+  // Keep focus while tapping/scrolling the list, so the phone keyboard doesn't shift the rows mid-tap
+  list.addEventListener('mousedown',function(e){e.preventDefault();});
+  list.addEventListener('click',function(e){
+    var r=e.target.closest('.ptp-row');if(!r)return;
+    if(r.dataset.new){
+      var typed=q.value.trim();naOpenList(false);
+      document.getElementById('na-new-pt-btn').click();
+      document.getElementById('na-np-nm').value=typed;
+      return;
+    }
+    naPickPt(_naRows[parseInt(r.dataset.i)].id);q.blur();
+  });
+  document.getElementById('na-pt-x').addEventListener('click',function(){naPickPt('');q.focus();});
+  document.addEventListener('click',function(e){if(!w.contains(e.target))naOpenList(false);});
+  q.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==q)naOpenList(false);},150);});
+}
+
 function openNewAppt(){
   showScreen('new-appointment');
   // Reset quick-add form
   document.getElementById('na-new-pt-wrap').style.display='none';
   document.getElementById('na-new-pt-btn').style.display='block';
-  var sel=document.getElementById('na-pt');
-  sel.innerHTML='<option value="">בחר מטופל...</option>'+(window.pts||[]).sort(function(a,b){return a.name.localeCompare(b.name,'he');}).map(function(p){return '<option value="'+p.id+'">'+p.name+(p.patType==='baby'?' 👶':'')+'</option>';}).join('');
+  naPickPt('');
   document.getElementById('na-dt').value=todayStr();
   document.getElementById('na-tm').value='';
   var dEl=document.getElementById('na-dur');if(dEl)dEl.value='';
@@ -4301,7 +4415,7 @@ function openNewAppt(){
   var err=document.getElementById('na-err');err.style.display='none';
   document.getElementById('na-nt').value='';
 }
-function openNewApptFor(id){openNewAppt();document.getElementById('na-pt').value=String(id);}
+function openNewApptFor(id){openNewAppt();naPickPt(id);}
 function openNewApptAt(ds,time){openNewAppt();document.getElementById('na-dt').value=ds;rebuildTimeSelect(ds);document.getElementById('na-tm').value=time;}
 function openNewApptForDay(){var slots=getSlots(dstr(selDate));if(!slots.length){alert('אין שעות עבודה ביום זה. ניתן לשנות בהגדרות.');return;}openNewApptAt(dstr(selDate),slots[0]);}
 
@@ -4314,7 +4428,7 @@ async function addAppointment(){
   var skipBreakEl=document.getElementById('na-skip-break');
   var skipBreak=skipBreakEl?!!skipBreakEl.checked:false;
   var err=document.getElementById('na-err');
-  if(!pid){err.style.color='var(--r500)';err.textContent='נא לבחור מטופל';err.style.display='block';return;}
+  if(!pid){err.style.color='var(--r500)';err.textContent='נא לבחור מטופל מהרשימה';err.style.display='block';return;}
   if(!date){err.style.color='var(--r500)';err.textContent='נא לבחור תאריך';err.style.display='block';return;}
   if(!time){err.style.color='var(--r500)';err.textContent='נא לבחור שעה';err.style.display='block';return;}
   if(date<todayStr()){err.style.color='var(--r500)';err.textContent='לא ניתן לקבוע תור בתאריך שעבר';err.style.display='block';return;}
@@ -4674,6 +4788,7 @@ function syncAlertsLockState(){
 try{if(localStorage.getItem('clinic_alerts_hidden')==='1')document.body.classList.add('alerts-hidden');}catch(e){}
 
 document.addEventListener('DOMContentLoaded',function(){
+  naInitPicker();
   // Alerts panel toggle buttons
   var hbtn=document.getElementById('ap-hide-btn');if(hbtn)hbtn.addEventListener('click',function(){toggleAlertsPanel(true);});
   var sbtn=document.getElementById('ap-show-btn');if(sbtn)sbtn.addEventListener('click',function(){toggleAlertsPanel(false);});
