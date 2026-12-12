@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="קליניקה">
-<meta name="theme-color" content="#52442e">
+<meta name="theme-color" content="#F5F3EC">
+<meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>קליניקה v6.28</title>
+<title>קליניקה v7.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -631,6 +632,483 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
   #pfile>.card.pf-history{grid-column:2;grid-row:1/span 50;margin-bottom:0}
 }
 </style>
+<script>var NEWLOOK=true;try{NEWLOOK=localStorage.getItem("clinic_old_look")!=="1";}catch(e){}</script>
+<style id="new-look">
+/* ===== New look: styles. Loaded after the app's own styles. ===== */
+:root{
+  --g50:#EFF4F1;--g100:#DCE8E2;--g200:#B7CEC3;--g400:#6A9284;--g500:#3B6255;--g600:#335649;--g700:#23443A;
+  --b50:#EEF2EF;--b100:#D3DED8;--b400:#7C988D;--b600:#3B564C;
+  --t100:#DFE8EC;--t400:#7A9A84;--t500:#33505F;
+  --a50:#FCF4E1;--a100:#F2E0B5;--a500:#D08A1B;--a700:#7F5407;
+  --r50:#FBEEEA;--r100:#F2D2C9;--r500:#BF3A28;--r700:#95301F;
+  --gr100:#E6E6DD;--gr400:#747E78;
+  --bg:#F5F3EC;--sf:#fff;--sf2:#F8F7F2;--bd:#D6D5C8;--bdl:#E8E6DB;
+  --tp:#1D2723;--ts:#45524C;--tm:#616D67;--ac:#3B6255;
+  --rsm:10px;--rmd:12px;--rlg:18px;--rxl:24px;--sh:none;
+}
+body{background:var(--bg);-webkit-font-smoothing:antialiased}
+button{font-family:'Heebo',sans-serif;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,p{margin:0}
+h2{font-size:16px;font-weight:600;color:var(--ts)}
+small{font-weight:400}
+.ic{display:inline-flex;vertical-align:-.2em;font-style:normal}
+.ic svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.g{flex:1;min-width:0}
+.ic.sw{margin-left:6px}.btn .ic.sw,.pbtn .ic.sw,.pbtn-ac .ic.sw,.pbtn-undo .ic.sw,.alink .ic.sw,.pf-history>div:first-child button .ic.sw{margin:0}.ic.sw:last-child{margin-left:0}
+.t-debt{color:var(--r500);font-weight:600}
+.t-ok{color:var(--ac);font-weight:600}
+.sq{display:inline-block;width:11px;height:11px;border-radius:3px;background:#1e7a4a;margin-left:5px}
+.medal{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--a100);color:var(--a700)}
+.medal.m2{background:#E3E6E4;color:#4B5652}.medal.m3{background:#F0DCCB;color:#7A4520}
+
+/* Inline text sizes written by the app, raised to readable ones */
+body [style*="font-size:9px"],body [style*="font-size: 9px"],body [style*="font-size:9.5px"]{font-size:11.5px!important}
+body [style*="font-size:10px"],body [style*="font-size: 10px"],body [style*="font-size:10.5px"]{font-size:12.5px!important}
+body [style*="font-size:11px"],body [style*="font-size: 11px"],body [style*="font-size:11.5px"]{font-size:13px!important}
+body [style*="font-size:12px"],body [style*="font-size: 12px"],body [style*="font-size:12.5px"]{font-size:14px!important}
+body [style*="font-size:13px"],body [style*="font-size: 13px"]{font-size:14.5px!important}
+
+/* ---------- frame ---------- */
+#app{background:transparent;height:100vh;height:100dvh} /* dvh: iPhone toolbar never covers the bottom buttons */
+.nl-main{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;position:relative}
+#alerts-panel,#ap-show-btn,#hb-newpt,#hb-newappt,#hb-settings{display:none!important}
+.hdr{background:none;padding:10px 16px 6px;gap:12px}
+.hicon{width:auto;height:auto;background:none;border-radius:0;box-shadow:none;overflow:visible}
+.hicon img{content:url('logo_long.png');width:auto;height:40px;object-fit:contain;mix-blend-mode:multiply}
+.hlogo>div:last-child{display:none}
+.hacts{display:none}
+.nl-acct{display:flex;align-items:center;gap:4px}
+.hsub{color:var(--tm);font-size:14px}
+.stbar{display:flex!important;background:none;border:none;padding:0;gap:6px;font-size:12.5px;color:var(--tm)}
+#hb-signout{width:40px;height:40px;border-radius:12px;border:none;background:none;color:var(--tm);font-size:17px;display:flex;align-items:center;justify-content:center;padding:0}
+.screen{padding:4px 16px 110px}
+.nl-h{display:flex;align-items:center;gap:10px;margin:6px 0 14px;min-height:44px}
+.nl-h h1{font-size:25px;font-weight:700;line-height:1.2;letter-spacing:-.2px;flex:1}
+.nl-h h1 small{font-size:17px;color:var(--tm)}
+.nl-h p{color:var(--tm);font-size:15px;margin-top:2px}
+.nl-h.back .bbtn{width:44px;height:44px;margin-right:-10px;padding:0;justify-content:center;font-size:23px}
+.bbtn{font-size:16px;min-height:44px;padding:0 0 4px;color:var(--tp);font-weight:600}
+.bbtn svg{width:1.2em;height:1.2em}
+.nl-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--g700);font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nl-btn.on{background:var(--a50);border-color:var(--a100);color:var(--a700)}
+.nl-ib{width:42px;height:42px;border-radius:50%;border:none;background:none;color:var(--tm);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.nl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 12px;color:var(--tm);font-size:15px;text-align:center}
+.nl-empty .ic{font-size:30px;color:var(--g200)}
+.nl-ver{color:var(--tm);font-size:13px;text-align:center;padding:14px 0 0;grid-column:1/-1}
+
+/* ---------- cards, buttons, forms ---------- */
+.card,.set-group,.tf-main{border:1px solid var(--bdl);border-radius:var(--rlg);box-shadow:none}
+.card{padding:16px;margin-bottom:12px}
+.ct{font-size:16px;font-weight:600;color:var(--tp);text-transform:none;letter-spacing:0;margin-bottom:12px}
+.ct .ic,.set-group-hdr .ic{color:var(--ac);margin-left:8px;font-size:1.1em}
+.slbl,.tf-side-ttl,.tf-sec-ttl{text-transform:none;letter-spacing:0}
+.btn{font-size:16px;min-height:50px;font-weight:600;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn[style*="display:none"],.btn.hidden{display:none!important}
+.bp{background:var(--ac)}.bs{background:var(--sf)}
+.pbtn,.pbtn-ac,.pbtn-undo{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:14px!important;min-height:38px;padding:0 14px!important;border-radius:12px;border:1px solid var(--bd)}
+.pbtn-g{background:var(--ac);border-color:var(--ac);color:#fff}
+.pbtn-gray,.pbtn-ac{background:var(--sf);border:1px solid var(--bd);color:var(--g700)}
+.pbtn-r{background:none;border:1px solid var(--r100);color:var(--r700)}
+.pbtn-undo{border-color:transparent;color:var(--tm);background:none;padding:0 4px!important}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14.5px!important;min-height:40px;padding:0 16px!important;border:1px solid var(--bd);background:var(--sf);white-space:nowrap}
+.chip small{font-size:13px;color:var(--tm)}.chip.active small{color:#fff;opacity:.85}
+.chip.active{font-weight:600}
+.badge{font-size:12.5px;padding:2px 10px;font-weight:600}
+.fm{margin-bottom:16px}
+.fl{font-size:14.5px;font-weight:600;color:var(--tp);margin-bottom:7px;text-transform:none;letter-spacing:0}
+.fl .ic{color:var(--ac);margin-left:7px}
+.fl small{font-size:13.5px;color:var(--tm);margin-right:4px}
+.fi,.fsl,.ftx{font-size:16px;min-height:50px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px}
+body .fi[style*="font-size"]{font-size:16px!important}
+.ptp .fi{padding-left:42px}
+.ptp-list{border-radius:14px;box-shadow:0 12px 32px rgba(29,39,35,.16)}
+.ptp-row{min-height:54px}.ptp-nm{font-size:16px}.ptp-ph{font-size:14px}
+.ep-hc{font-size:14.5px;min-height:44px;border-width:1px}
+.ep-hc input[type=checkbox],#na-skip-break{width:19px!important;height:19px!important;accent-color:var(--ac)}
+.pav{font-weight:600}
+.avg{background:#DCE8E2;color:#23443A}.avb{background:#ECE4CF;color:#5B4B1F}.avt{background:#DFE8EC;color:#33505F}.ava{background:#F3E1D3;color:#74421F}.avp{background:#EAE2F0;color:#553A69}
+
+/* ---------- alerts ---------- */
+#abar{flex-shrink:0}
+.arow{font-size:15px;min-height:54px;padding:10px 14px;border:none;border-radius:16px;gap:11px}
+.arow svg{width:21px;height:21px}
+.alink{text-decoration:none;white-space:nowrap;font-weight:700;display:inline-flex;align-items:center;gap:2px}
+.arow.booking{background:#B4560B;box-shadow:0 8px 22px rgba(180,86,11,.28);font-size:16px;font-weight:700;margin:6px 16px 8px;min-height:58px;border-radius:16px}
+.arow.booking>svg{display:none}
+.arow.booking .alink{padding:6px 12px;border-radius:12px}
+@keyframes bkPulse{0%,100%{background:#B4560B}50%{background:#C96717}}
+#nl-todo{display:flex;flex-direction:column;gap:9px}
+
+/* ---------- navigation ---------- */
+.bnav{border-top-color:var(--bdl);padding:0 6px env(safe-area-inset-bottom,0px);height:calc(70px + env(safe-area-inset-bottom,0px));align-items:center;overflow:visible}
+.ni{font-size:12.5px;padding:8px 2px;gap:4px;color:var(--tm);position:relative;font-weight:500}
+.ni .ic{font-size:21px}
+.ni svg,.ni.active svg{width:1.2em;height:1.2em;padding:0!important;background:none!important;border-radius:0}
+.ni.active{color:var(--ac);font-weight:700}
+.ni.dot::after{content:'';position:absolute;top:6px;right:calc(50% - 17px);width:9px;height:9px;border-radius:50%;background:var(--r500);border:2px solid var(--sf);box-sizing:content-box}
+.nl-plus{flex:0 0 62px;width:62px;height:62px;margin:-26px 7px 0;border-radius:50%;border:5px solid var(--bg);background:var(--ac);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(35,68,58,.28);box-sizing:content-box;padding:0}
+.nl-plus:active{background:var(--g700)}
+.nl-plus .ic{transition:transform .18s ease-out}
+.adding .nl-plus .ic{transform:rotate(45deg)}
+.adding .bnav{z-index:210}
+.nl-add{position:fixed;inset:0;z-index:200;background:rgba(20,30,26,.42);display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(112px + env(safe-area-inset-bottom,0px))}
+.nl-add-b{background:var(--sf);border-radius:22px;padding:8px;width:min(290px,100%);box-shadow:0 18px 44px rgba(20,30,26,.28);animation:nlUp .18s ease-out;position:relative}
+.nl-add-b::after{content:'';position:absolute;bottom:-7px;left:calc(50% - 9px);width:18px;height:18px;background:var(--sf);transform:rotate(45deg);border-radius:3px}
+.nl-add-b button{position:relative;z-index:1;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 12px;border:none;background:none;border-radius:16px;text-align:right;cursor:pointer}
+.nl-add-b button:hover,.nl-add-b button:active{background:var(--g50)}
+.nl-add-b button>.ic{width:44px;height:44px;border-radius:14px;background:var(--g100);color:var(--g700);font-size:19px;align-items:center;justify-content:center;flex-shrink:0}
+.nl-add-b b{display:block;font-size:17px;font-weight:600;line-height:1.25}.nl-add-b small{font-size:13.5px;color:var(--tm)}
+.nl-pick .nl-menu{height:min(620px,86vh);display:flex;flex-direction:column;padding:12px 16px 0}.nl-pick .nl-menu-t{padding:8px 0 12px;font-size:18px;color:var(--tp)}
+.nl-pl{overflow-y:auto;flex:1;padding-bottom:24px}.nl-pick .swrap svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.nl-plus .ic svg{stroke-width:2.2}
+
+/* ---------- calendar ---------- */
+.nl-calh{flex-wrap:wrap}
+.nl-seg{display:flex;background:#E9E6DA;border-radius:14px;padding:4px}
+.nl-seg button{flex:1;border:none;background:none;min-height:36px;padding:0 18px;border-radius:11px;font-size:15px;font-weight:500;color:var(--ts);cursor:pointer}
+.nl-seg .on{background:var(--sf);color:var(--g700);font-weight:700;box-shadow:0 1px 3px rgba(29,39,35,.12)}
+#nl-strip{display:flex;align-items:center;margin:0 -8px 14px;touch-action:pan-y}
+#nl-strip button,.nl-ds button{border:none;background:none;border-radius:16px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:var(--tp)}
+#nl-strip [data-ds]{flex:1}
+#nl-strip .ar{width:24px;color:var(--tm);font-size:17px}
+#nl-strip span,.nl-ds span{font-size:13px;color:var(--tm)}
+#nl-strip b,.nl-ds b{font-size:19px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+#nl-strip i,.nl-ds i{display:flex;gap:3px;height:5px;margin-top:2px}
+#nl-strip s,.nl-ds s{width:5px;height:5px;border-radius:50%;background:var(--ac)}
+#nl-strip .old b{color:var(--gr400)}#nl-strip .old s{background:var(--g200)}
+#nl-strip .tod b,.nl-ds .tod b{color:var(--ac);font-weight:700}
+#nl-strip .sel,.nl-ds .sel{background:var(--ac)}
+#nl-strip .sel span,#nl-strip .sel b,.nl-ds .sel span,.nl-ds .sel b{color:#fff}
+#nl-strip .sel s,.nl-ds .sel s{background:#fff}
+.nl-cal[data-v=day] #nl-grid,.nl-cal[data-v=week] #nl-strip,.nl-cal[data-v=month] #nl-strip{display:none}
+.nl-cal[data-v=week] #nl-dh,.nl-cal[data-v=week] #nl-list,.nl-cal[data-v=week] #nl-acts,.nl-cal[data-v=week] #nl-next,.nl-cal[data-v=week] .nl-b{display:none}
+.calh{margin-bottom:10px}
+.calt{font-size:17px;font-weight:600}
+.caln{width:44px;height:44px;padding:0;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--g700);font-size:19px;display:flex;align-items:center;justify-content:center}
+#nl-dh h2{font-size:18px;color:var(--tp)}#nl-dh p{color:var(--tm);font-size:14.5px}
+#nl-dh:not(:empty){margin:16px 0 11px}
+.nl-ap{display:flex;align-items:center;gap:6px;background:var(--sf);border:1px solid var(--bdl);border-radius:18px;padding:13px 14px 13px 6px;margin-bottom:10px;cursor:pointer}
+.nl-ap .tm{width:60px;flex-shrink:0}
+.nl-ap .tm b{display:block;font-size:17.5px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.nl-ap .tm small{font-size:12.5px;color:var(--tm);white-space:nowrap}
+.nl-ap .who{flex:1;min-width:0}
+.nl-ap .nm{border:none;background:none;padding:0;font-size:17px;font-weight:600;text-align:right;cursor:pointer;line-height:1.25}
+.nl-ap .mt{font-size:14px;color:var(--tm);line-height:1.35}
+.nl-ap .tg{display:flex;gap:12px;font-size:13.5px;margin-top:2px}
+.nl-ap .tg .ic{margin-left:3px}
+.nl-ap .nt{font-size:13.5px;color:var(--a700);margin-top:3px}.nl-ap .nt .ic{margin-left:5px}
+.nl-ap .nl-ib{background:var(--g50);color:var(--ac);font-size:16px}
+.nl-ap .nl-ib.mo{background:none;color:var(--tm);font-size:20px;width:34px}
+.nl-ap.past{background:none}
+.nl-ap.past .tm b,.nl-ap.past .nm{color:var(--ts);font-weight:600}
+.nl-ap.past .nl-ib:not(.mo){background:#ECEADF;color:var(--ts)}
+.nl-ap.soon{border-color:var(--a500)}.nl-ap.soon .tm small{color:var(--a700);font-weight:600}
+.nl-ap.now{flex-wrap:wrap;border:2px solid var(--ac);padding:14px 14px 14px 6px;box-shadow:0 8px 24px rgba(59,98,85,.12)}
+.nl-ap.now .tm small{color:var(--ac);font-weight:700}
+.nl-ap.now .nm{font-size:19px;font-weight:700}
+.nl-go{flex:1 0 calc(100% - 8px);margin:10px 0 0 8px;min-height:50px;border:none;border-radius:14px;background:var(--ac);color:#fff;font-size:16.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+#nl-acts{display:flex;gap:9px;margin:2px 0 20px}#nl-acts .nl-btn{flex:1}
+#nl-next h2{margin:0 2px 10px}#nl-next:not(:empty){margin-bottom:16px}
+.nl-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.nl-mg .h{text-align:center;font-size:13px;color:var(--tm);padding:4px 0 6px}
+.nl-mg button{border:none;background:none;border-radius:13px;min-height:50px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-variant-numeric:tabular-nums}
+.nl-mg b{font-size:16px;font-weight:500;line-height:1.35}
+.nl-mg .oth b{color:#B4B8AF}.nl-mg .old b{color:var(--gr400)}.nl-mg .oth.old b{color:#B4B8AF}
+.nl-mg i{font-style:normal;font-size:12px;font-weight:700;min-width:19px;height:19px;line-height:19px;border-radius:10px;background:var(--g100);color:var(--g700);padding:0 5px;text-align:center}
+.nl-mg i.db{background:var(--r50);color:var(--r700)}
+.nl-mg .tod b{font-weight:800;color:var(--ac)}
+.nl-mg .sel{background:var(--ac)}.nl-mg .sel b{color:#fff}
+#nl-debts{padding:6px 16px 8px}
+#nl-debts button{display:flex;justify-content:space-between;align-items:center;width:100%;border:none;background:none;min-height:44px;font-size:15px;padding:0;cursor:pointer;text-align:right;font-variant-numeric:tabular-nums}
+#nl-debts .hd{font-weight:600;font-size:16px;min-height:50px}#nl-debts .hd b{color:var(--r500)}#nl-debts .hd .ic{color:var(--ac);margin-left:8px}
+#nl-debts .rw{border-top:1px solid var(--bdl)}#nl-debts .al{color:var(--ac);font-weight:600}
+
+/* week grid */
+.wcal{border-radius:16px}
+.wcal-hdr{background:var(--sf)}
+.wcal-hdr .wcal-dh .wcal-dh-dow{font-size:12px;font-weight:500}
+.wcal-hdr .wcal-dh .wcal-dh-num{border-radius:9px;font-size:15px;width:28px;height:26px}
+.wcal-hdr .wcal-dh-edit{font-size:11px;color:var(--g400)}
+.wcal-tcell{font-size:11px}
+.wcal-off{background:rgba(29,39,35,.04);border:none}
+.wcal-past{background:rgba(29,39,35,.025)}
+.wcal-ev{border-radius:9px;border:none!important;padding:5px 6px}
+.wcal-ev .wn{font-size:12px;font-weight:600}
+.wcal-ev .wt,.wcal-ev .wmeta{font-size:11px!important;opacity:.85}
+.wcal-ev.wbl,.wcal-ev.wgr{background:var(--g100);color:var(--g700)}.wcal-ev.wrd{background:#F6DED7;color:#7E2717}.wcal-ev.wpu{background:#E6DCEE;color:#4D3360}
+.wcal-now,.wcal-now::before{background:var(--r500)}
+
+/* ---------- menu ---------- */
+.nl-menu-ov{position:fixed;inset:0;z-index:500;background:rgba(20,30,26,.42);display:flex;align-items:flex-end;justify-content:center}
+.nl-menu{background:var(--sf);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:10px 10px calc(16px + env(safe-area-inset-bottom,0px));animation:nlUp .2s ease-out}
+.nl-menu-t{font-size:15px;color:var(--tm);padding:10px 14px 8px;font-weight:600}
+.nl-mi{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:0 14px;border:none;background:none;border-radius:14px;font-size:16.5px;text-align:right;cursor:pointer}
+.nl-mi .ic{color:var(--ac);font-size:18px}.nl-mi:hover{background:var(--g50)}
+.nl-mi.red,.nl-mi.red .ic{color:var(--r500)}.nl-mi.red:hover{background:var(--r50)}
+.nl-menu-ov.pop{background:none}
+.pop .nl-menu{position:fixed;width:250px;border-radius:18px;padding:8px;border:1px solid var(--bdl);box-shadow:0 16px 40px rgba(29,39,35,.18);animation:none}
+.pop .nl-mi{min-height:44px;font-size:15.5px}
+@keyframes nlUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.nl-menu,.arow.booking,.car-slide-in{animation:none}}
+
+/* ---------- patients ---------- */
+.si{font-size:16px;min-height:50px;padding-right:46px;border-radius:16px}
+.swrap{margin-bottom:12px}.swrap svg{width:20px;height:20px;right:15px}
+.nl-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+#screen-patients .card{padding:2px 16px!important}
+.nl-p{display:flex;align-items:center;gap:12px;width:100%;border:none;border-top:1px solid var(--bdl);background:none;padding:12px 0;text-align:right;cursor:pointer;min-height:70px}
+.nl-p:first-child{border-top:none}
+.nl-p .pav{width:44px;height:44px;font-size:17px}
+.nl-p .who{flex:1;min-width:0}
+.nl-p .nm{font-size:16.5px;font-weight:600}
+.nl-p .mt{font-size:14px;color:var(--tm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nl-p .en{text-align:left;font-size:14px;line-height:1.45;flex-shrink:0;font-variant-numeric:tabular-nums}
+.nl-p .en b{color:var(--ac)}.nl-p .q{color:var(--tm)}
+.nl-p .sr u{display:block;width:80px;height:5px;border-radius:3px;background:var(--g100);text-decoration:none;overflow:hidden;margin-top:4px}
+.nl-p .sr u u{margin:0;background:var(--ac);height:5px}
+.nl-p .sr,.nl-p .ph{font-size:14px;color:var(--ts)}
+
+/* ---------- patient file ---------- */
+.pfh+div[style*="--r50"]{display:none} /* the debt already shows on top */
+#back-pfile{margin-right:-5px;min-height:40px;padding:0}
+.nl-ph{display:flex;align-items:center;gap:14px;margin:2px 0 16px}
+.nl-ph .pav{width:60px;height:60px;font-size:23px}
+.nl-ph h1{font-size:23px;font-weight:700;line-height:1.2}
+.nl-ph p{font-size:15px;color:var(--tm);margin-top:2px}
+.nl-ph .nl-ib{background:var(--sf);border:1px solid var(--bdl);font-size:17px;color:var(--ts)}
+.nl-qa{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+.nl-qa button{display:flex;flex-direction:column;align-items:center;gap:7px;border:1px solid var(--bdl);background:var(--sf);border-radius:18px;padding:14px 2px 11px;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.nl-qa .ic{font-size:21px;color:var(--ac)}
+.nl-qa button:active{background:var(--g50)}
+.nl-sts{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.nl-st{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;border:1px solid var(--bdl);background:var(--sf);border-radius:16px;padding:10px 14px;font-size:15px;text-align:right;cursor:pointer}
+.nl-st span{flex:1}.nl-st .ic{font-size:18px;color:var(--ac);flex-shrink:0}.nl-st>b{white-space:nowrap;color:var(--ac)}
+.nl-st.rd{background:var(--r50);border-color:var(--r50);color:var(--r700)}.nl-st.rd .ic,.nl-st.rd>b{color:var(--r500)}
+.nl-st.am{background:var(--a50);border-color:var(--a50);color:var(--a700)}.nl-st.am .ic,.nl-st.am>b{color:var(--a700)}
+.nl-st.md .ic{color:var(--r500)}
+.nl-tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.nl-tabs button{flex:1;border:none;background:none;min-height:46px;font-size:15.5px;color:var(--tm);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.nl-tabs .on{color:var(--g700);font-weight:700;border-bottom-color:var(--ac)}
+.ir{padding:12px 0;gap:14px;align-items:flex-start}.il{font-size:15px;flex-shrink:0;color:var(--tm)}.iv{font-size:15.5px;font-weight:500;text-align:left}
+.tent{padding:16px 0}
+.ttop{align-items:center;margin-bottom:7px}
+.tnum{font-size:17px;font-weight:700;color:var(--tp)}
+.tnotes{font-size:15px;line-height:1.6;color:var(--ts)}
+.tent .pbtn-ac{margin-top:10px}
+.tent .pbtn-gray{border-color:transparent;padding:0 8px!important;color:var(--ac)}
+.pbtn-ac.hi{background:var(--ac);border-color:var(--ac);color:#fff}
+.pf-history>div:first-child button{display:inline-flex;align-items:center;gap:6px}
+.pf-history button[style*="border-radius"]{border-radius:20px!important;min-height:38px;padding:0 15px!important}
+.ser-card{border:none;border-radius:14px;padding:14px}
+.ptrack{height:8px;border-radius:4px;margin:8px 0 4px}.pfill{background:var(--ac)}
+.show-more-btn{font-size:15px!important;min-height:46px;border-radius:14px!important;border-style:solid!important}
+
+/* ---------- new appointment ---------- */
+.nl-form>.fm+.fm{padding-top:16px;border-top:1px solid var(--bdl)}
+.nl-pk{display:none}
+.haspt #na-ptp,.haspt #na-new-pt-btn{display:none!important}
+.haspt .nl-pk{display:flex;align-items:center;gap:12px;background:var(--g50);border-radius:16px;padding:12px}
+.nl-pk .pav{width:46px;height:46px;font-size:18px;background:var(--ac);color:#fff}
+.nl-pk b{font-size:17px}.nl-pk p{font-size:14px;color:var(--tm)}
+#na-new-pt-btn{margin-top:9px}
+.nl-ds{display:flex;gap:4px;overflow-x:auto;margin:0 -16px 10px;padding:0 12px;scrollbar-width:none}
+.nl-ds button{flex:0 0 52px}
+.nl-ds .cl b,.nl-ds .cl span{color:#A9AEA5}
+.nl-ds .sel.cl b,.nl-ds .sel.cl span{color:#fff}
+#na-tm{font-size:24px;font-weight:700;min-height:60px;font-variant-numeric:tabular-nums}
+#na-tm-hints{margin-top:10px}
+#na-tm-hints>span{display:none}#na-tm-hints>span:only-child{display:block;font-size:14px!important}
+#na-tm-hints:has(.na-tm-chip){display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+#na-tm-hints .na-tm-chip{margin:0!important;min-height:46px;border-radius:14px!important;font-size:16px!important;font-weight:600;background:var(--sf)!important;border:1px solid var(--bd)!important;color:var(--tp)!important;font-variant-numeric:tabular-nums}
+#na-tm-hints .na-tm-chip.on{background:var(--ac)!important;border-color:var(--ac)!important;color:#fff!important}
+.nl-dl{font-size:14px;color:var(--tm);margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.nl-dl:empty{display:none}
+.nl-dl em{font-style:normal;background:#EFEDE3;color:var(--ts);border-radius:9px;padding:3px 9px}
+.nl-save{position:sticky;bottom:0;margin:0 -16px;background:var(--sf);border-top:1px solid var(--bdl);padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:40}
+#nl-sum{text-align:center;font-size:15.5px;color:var(--tm);margin-bottom:9px}#nl-sum b{color:var(--tp)}
+.nl-save #na-err{font-size:15px!important;font-weight:600;text-align:center;margin:0 0 9px!important}
+.nl-save .btn{margin-top:0}.nl-save .bgcal:not(.hidden){margin-top:9px}
+.nl-save.ok #btn-save-appt{display:none}
+.nl-save.ok #nl-sum{font-size:16px;color:var(--ts)}
+body[data-scr=new-appointment] .bnav{visibility:hidden}
+
+/* ---------- treatment ---------- */
+.tf-hdr{background:none;color:var(--tp);padding:14px 16px 12px;border-bottom:none}
+.tf-hdr-info{text-align:right}
+.tf-pt{font-size:21px}.tf-tm{font-size:14.5px;opacity:1;color:var(--tm)}
+.tf-back{width:44px;height:44px;background:var(--g50);color:var(--g700);border-radius:14px}.tf-back:hover{background:var(--g100)}
+.tf-tabs{padding:0 16px}
+.tf-tab{font-size:16px;min-height:48px;font-weight:500;border-bottom-width:3px}.tf-tab.active{color:var(--g700);font-weight:700}
+.tf-body{padding:16px}
+.if-field{margin-bottom:14px}
+.if-label{font-size:15px;margin-bottom:6px}
+.if-input{font-size:16px;min-height:48px;padding:11px 14px;background:var(--sf);border:1px solid var(--bd);border-radius:14px}
+.tf-sec-ttl{font-size:15px;color:var(--ts)}
+.tf-side-ttl{font-size:15px;color:var(--tp)}.tf-side-row{font-size:14.5px}.tf-side-row .lbl{font-size:14px}
+.tf-side-visit{border-radius:14px;background:var(--sf2)}
+.tf-side-visit .vd{font-size:13.5px}.tf-side-visit .vfld{font-size:13.5px}.tf-side-visit .vlbl,.tf-side-visit .vpay,.tf-side-visit .vd .opn{font-size:12.5px}
+
+/* ---------- finances ---------- */
+.srow{gap:10px;margin-bottom:12px}
+.sbox{padding:15px 16px;border-radius:18px;position:relative}
+.slbl{font-size:14px;font-weight:500}
+.sval{font-size:25px;font-variant-numeric:tabular-nums;margin-top:2px}
+.nl-tile{display:flex;width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;font-size:17px;background:var(--g50);color:var(--ac);margin-bottom:10px}
+.nl-tile.stat-d{background:var(--r50);color:var(--r500)}.nl-tile.stat-n{background:var(--a50);color:var(--a700)}
+.pi{padding:13px 0;gap:12px}.pn{font-size:16.5px}.ps{font-size:14px;white-space:normal}
+#screen-debts .pav{width:44px!important;height:44px!important}
+.debt-wa{background:#17803F!important;width:42px;height:42px;padding:0!important;border-radius:50%!important;font-size:16px!important}
+#rev-chart .ic,#proj-body .ic,#stats-body .ic{color:var(--ac);margin-left:5px}
+
+/* ---------- settings ---------- */
+.set-group{margin-bottom:12px}
+.set-group-hdr{font-size:17px;font-weight:600;background:none;padding:16px 16px 12px;border-bottom:1px solid var(--bdl)}
+.set-item{padding:13px 16px;gap:14px}.set-item-lbl{font-size:15.5px}
+.set-item input,.set-sel{min-height:42px;font-size:15.5px!important;border-width:1px!important;border-radius:12px!important}
+.set-form-btn{font-size:15.5px;min-height:52px;padding:0 16px}.set-form-btn .ic{color:var(--ac)}
+.set-form-btn>.ic:first-child{margin-left:9px}
+.day-sched{border:none;margin:0 16px 12px;border-radius:0}.day-sched-row{padding:11px 0}
+.day-name{font-size:16px}.time-sel{font-size:15px!important;min-height:40px;width:84px;border-radius:10px}
+.add-range{font-size:13.5px;min-height:34px;border-radius:10px;padding:0 10px}
+.day-tog{width:46px;height:27px;border-radius:14px}.day-tog::after{width:21px;height:21px;top:3px}.day-tog.on::after{left:22px}.day-tog.off::after{left:3px}
+.msg-tpl{font-size:15px}
+
+/* ---------- phones ---------- */
+@media(max-width:899px){
+  .nl-desk,.nl-b>.card,.qbar{display:none!important}
+  #screen-new-appointment{padding-bottom:0}
+  .nl-who #uname{display:none}
+  .nl-calh .nl-seg{order:3;flex:1 0 100%}
+  .nl-calh{margin-bottom:12px}
+  #nl-todo{margin-top:4px}
+  .nl-cal #calbody .wcal-ev .wn{white-space:normal;font-size:11.5px;line-height:1.2}
+  .nl-cal #calbody .wcal-ev .wmeta{display:none}
+  .wcal-hdr .wcal-dh-edit{display:block;position:static;padding:0}
+  .wcal-body{max-height:calc(100vh - 330px)}
+  #pfile[data-tab=t] [data-in]:not([data-in=t]),#pfile[data-tab=a] [data-in]:not([data-in=a]),#pfile[data-tab=i] [data-in]:not([data-in=i]){display:none!important}
+  .nl-cal[data-v=month] #nl-grid{background:var(--sf);border:1px solid var(--bdl);border-radius:18px;padding:10px}
+  .nl-cal[data-v=month] .calt{font-size:16px}
+}
+@media(max-width:360px){.nl-ap .tm{width:52px}.nl-ap .nl-ib:not(.mo){width:38px;height:38px}.nl-qa button{font-size:12px}.nl-seg button{padding:0 8px}}
+
+/* ---------- computers ---------- */
+@media(min-width:900px){
+  .nl-pick{align-items:center}.nl-pick .nl-menu{border-radius:22px}
+  .nl-mob{display:none!important}
+  #mview{grid-template-columns:236px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto!important}
+  .hdr{grid-column:1;grid-row:1;justify-content:center;padding:24px 16px 14px;border-left:1px solid var(--bdl);background:var(--sf)}
+  .hdr,.qbar,.bnav{background:var(--sf)!important}
+  .hicon img{height:64px}
+  #mview{position:relative}
+  .nl-acct{position:absolute;bottom:0;right:0;width:235px;padding:12px 18px 16px;justify-content:space-between;background:var(--sf);z-index:101}
+  .hsub{font-size:14.5px!important;color:var(--tp);font-weight:500}
+  .qbar{border:none!important;border-left:1px solid var(--bdl)!important;padding:6px 16px 14px!important;gap:9px!important}
+  .qbar .qb{min-height:48px;font-size:16px!important;border-radius:14px;justify-content:center!important;gap:8px}
+  .qbp{background:var(--ac)}.qbs{background:var(--sf);border:1px solid var(--bd);color:var(--g700)}
+  .qb .ic{font-size:16px}.qb svg{width:1.2em;height:1.2em}
+  .bnav{grid-row:3/5!important;width:236px!important;max-width:236px!important;padding:4px 12px 70px!important;border-left:1px solid var(--bdl)!important;align-items:stretch!important}
+  .bnav::before{content:none}
+  .ni{border-right:none!important;border-radius:14px!important;padding:0 16px!important;min-height:50px;gap:14px!important;margin-bottom:4px;font-size:16.5px!important;align-items:center}
+  .ni.active{background:var(--g100)!important;color:var(--g700)!important}
+  .ni svg{width:1.2em!important;height:1.2em!important}.ni .ic{font-size:19px}
+  .ni.dot::after{right:34px;top:10px}
+  .nl-plus{display:none}
+  .nl-main{grid-column:2;grid-row:1/5;overflow:hidden}
+  .screens{flex:1}
+  .screen{max-width:none;margin:0 auto!important;padding:26px 34px 40px!important}
+  .screen>*{max-width:1120px;margin-left:auto;margin-right:auto}
+  #screen-new-patient>*,#screen-edit-patient>*,#screen-add-series-type>*,#screen-edit-form>*{max-width:680px}
+  .nl-h{margin-top:0;margin-bottom:20px}
+  .nl-h h1{font-size:30px}.nl-h p{font-size:16px}
+  .arow.booking{margin:18px 34px 0;max-width:1120px}
+  .abar{border:none!important;border-radius:0!important;overflow:visible!important}
+  .abar .arow.booking{margin:18px 34px 0;padding:10px 18px;font-size:16px}
+  .card{padding:20px 22px;border-radius:20px}
+  /* calendar */
+  .nl-cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+  .nl-cal[data-v=week] .nl-cols{display:block}
+  .nl-cal #nl-strip{display:none}
+  .nl-b{display:flex;flex-direction:column;gap:14px}.nl-b .card{margin:0}
+  #nl-mini{padding:14px 14px 12px}
+  #nl-mini .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}#nl-mini .mh button{width:40px;height:40px;border:none;background:none;font-size:18px;color:var(--ts);cursor:pointer}
+  #nl-mini .mh b{font-size:16px;font-weight:600}
+  #nl-mini .nl-mg button{min-height:44px;position:relative}
+  #nl-mini .nl-mg i{min-width:6px;width:6px;height:6px;padding:0;font-size:0;background:var(--ac)}#nl-mini .nl-mg i.db{background:var(--r500)}#nl-mini .nl-mg .sel i{background:#fff}
+  #nl-todo .arow.amber{display:none} /* the debts card right below shows it in full */
+  .nl-ap{padding:15px 18px 15px 10px;gap:12px}
+  .nl-ap .pav{width:44px;height:44px;font-size:17px}
+  .nl-ap .tm{width:74px}.nl-ap .tm b{font-size:18px}
+  .nl-ap.now{flex-wrap:nowrap;padding:20px 18px 20px 10px}
+  .nl-ap.now .mo{order:2}.nl-ap.now .nl-go{flex:0 0 auto;margin:0;padding:0 24px}
+  #nl-acts .nl-btn{flex:0 0 auto}
+  .nl-ap:hover,.nl-p:hover,.nl-st:hover,.nl-qa button:hover{background:#FBFBF8;border-color:var(--bd)}.nl-ap.now:hover{border-color:var(--ac)}
+  /* month: the grid is the main thing, the chosen day sits beside it */
+  .nl-cal[data-v=month] .nl-a{display:contents}
+  .nl-cal[data-v=month] .nl-cols{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto auto 1fr;column-gap:24px;row-gap:0}
+  .nl-cal[data-v=month] #nl-grid{grid-column:1;grid-row:1/5;background:var(--sf);border:1px solid var(--bdl);border-radius:20px;padding:14px}
+  .nl-cal[data-v=month] #nl-dh{grid-column:2;grid-row:1;margin:4px 0 12px}
+  .nl-cal[data-v=month] #nl-list{grid-column:2;grid-row:2}
+  .nl-cal[data-v=month] #nl-acts{grid-column:2;grid-row:3}
+  .nl-cal[data-v=month] .nl-b{display:none}.nl-cal[data-v=month] #nl-next{display:none}
+  .nl-cal[data-v=month] #nl-list .pav{display:none}
+  .nl-cal[data-v=month] #nl-list .nl-ap{padding:12px 14px 12px 4px;gap:4px}
+  .nl-cal[data-v=month] #nl-list .nl-ap.now{flex-wrap:wrap}.nl-cal[data-v=month] #nl-list .nl-ap.now .nl-go{flex:1 0 calc(100% - 8px);margin:10px 0 0 8px;order:3}
+  .nl-mg.big{gap:0;border-top:1px solid var(--bdl);border-right:1px solid var(--bdl)}
+  .nl-mg.big .h{border-bottom:1px solid var(--bdl);border-left:1px solid var(--bdl);font-size:14px;padding:8px 0}
+  .nl-mg.big button{align-items:stretch;min-height:104px;border-radius:0;border-left:1px solid var(--bdl);border-bottom:1px solid var(--bdl);padding:6px;gap:3px;text-align:right;min-width:0}
+  .nl-mg.big b{font-size:15px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:9px}
+  .nl-mg.big .tod b{background:var(--ac);color:#fff}
+  .nl-mg.big .sel{background:var(--g50);box-shadow:inset 0 0 0 2px var(--ac)}.nl-mg.big .sel b{color:var(--tp)}.nl-mg.big .sel.tod b{color:#fff}
+  .nl-mg.big .e{font-size:12.5px;line-height:1.3;background:var(--g100);color:var(--g700);border-radius:7px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nl-mg.big .e u{text-decoration:none}
+  .nl-mg.big .e.db{background:#F6DED7;color:#7E2717}.nl-mg.big .old .e{opacity:.75}
+  .nl-mg.big .mr{font-size:12.5px;color:var(--tm)}
+  .nl-cal[data-v=month] .calh{display:none}.nl-calh{flex-wrap:nowrap}
+  .nl-cal[data-v=month] #nl-grid .calh{display:flex;margin-bottom:8px}
+  /* week */
+  .wcal{background:var(--sf)}.wcal-ev .wn{font-size:13.5px}.wcal-ev .wt,.wcal-ev .wmeta{font-size:12px!important}
+  .wcal-body{max-height:calc(100vh - 290px)}
+  /* patients */
+  #screen-patients .swrap{max-width:none}
+  .nl-chips{margin-left:auto;margin-right:auto;padding:0;width:100%}
+  .nl-p{gap:18px;padding:13px 4px;border-radius:0}
+  .nl-p .who{flex:1.6}.nl-p .ph{width:130px;text-align:right}.nl-p .sr{width:120px}.nl-p .en{width:140px}
+  #screen-patients .card{padding:4px 18px!important}
+  /* patient file */
+  #screen-patient-file{max-width:none!important}
+  #pfile{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 24px;align-items:start}
+  .nl-ptop{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 24px;align-items:center}
+  .nl-ph{margin-bottom:18px}.nl-ph .pav{width:68px;height:68px;font-size:26px}.nl-ph h1{font-size:28px}.nl-ph p{font-size:16px}
+  .nl-qa{margin-bottom:18px}
+  .nl-sts{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:20px}
+  #pfile .card{margin-bottom:14px}
+  .il{width:130px}.iv{text-align:right}
+  /* new appointment: form beside its summary */
+  #screen-new-appointment.active{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 24px;align-content:start;max-width:1040px}
+  #screen-new-appointment>*{margin-left:0;margin-right:0}
+  #screen-new-appointment .nl-h{grid-column:1/-1}
+  .nl-save{position:sticky;top:0;bottom:auto;margin:0!important;border:1px solid var(--bdl);border-radius:20px;padding:22px;align-self:start}
+  #nl-sum{font-size:17px;line-height:1.5;margin-bottom:16px}
+  .nl-ds{margin:0 0 12px;padding:0}.nl-ds button{flex:0 0 56px}
+  body[data-scr=new-appointment] .bnav{visibility:visible}
+  #na-dur{max-width:280px}
+  /* finances */
+  #screen-debts.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+  #screen-debts>*{max-width:none;margin:0!important;width:100%}
+  #screen-debts>.nl-h,#screen-debts>.srow{grid-column:1/-1}
+  #screen-debts>.nl-h{margin-bottom:4px!important}
+  .sval{font-size:29px}.srow{grid-template-columns:repeat(4,1fr);gap:14px}
+  /* settings */
+  #screen-settings{max-width:none!important}
+  #screen-settings.active{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-content:start}
+  #screen-settings>*{margin-left:0;margin-right:0}#screen-settings>.nl-h{grid-column:1/-1}
+  #screen-treatment-flow{max-width:none}
+  .tf-side{width:330px;border-radius:20px;border:1px solid var(--bdl);box-shadow:none;padding:18px}
+  .tf-hdr{padding:18px 22px 14px}.tf-tabs{padding:0 22px}.tf-body{padding:20px 22px}
+}
+@media(min-width:900px) and (max-width:1500px){.nl-mg.big .e u{display:none}}
+</style><script>if(!NEWLOOK)document.getElementById("new-look").disabled=true;</script>
 </head>
 <body>
 <div id="app">
@@ -638,7 +1116,7 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
 <!-- Login -->
 <div id="lview" class="login-sc">
   <img src="logo_long.png" alt="Rony Osteopath D.O" style="max-width:270px;width:82%;height:auto;mix-blend-mode:multiply;margin-bottom:16px"/>
-  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v6.28</span></div>
+  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v7.0</span></div>
   <div style="font-size:13px;color:var(--tm);margin-bottom:30px;line-height:1.6">ניהול מטופלים ותורים</div>
   <!-- Google Identity Services button (primary) — returns the ID token to this page directly,
        so it works on iPhone Safari without the cross-domain firebaseapp.com hop. -->
@@ -657,7 +1135,7 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
   <div class="hdr">
     <div class="hlogo">
       <div class="hicon"><img src="icon-192.png" alt="לוגו הקליניקה"/></div>
-      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v6.28</span></div><div class="hsub" id="uname">...</div></div>
+      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v7.0</span></div><div class="hsub" id="uname">...</div></div>
     </div>
     <div class="hacts">
       <button class="hb" id="hb-newpt"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>מטופל</button>
@@ -822,6 +1300,7 @@ body{font-family:'Heebo',sans-serif;color:var(--tp);font-size:15px;direction:rtl
             <button class="btn bs" id="btn-clean-appts" style="margin-top:0;">🧹 הסר תורים ללא מטופל</button>
             <button class="btn bs" id="btn-dedupe-pts" style="margin-top:0;">👥 הסר מטופלים כפולים</button>
             <button class="btn bs" id="btn-mark-all-paid" style="margin-top:0;">✅ סמן את כל הטיפולים כשולם</button>
+            <button class="btn bs" id="btn-look" style="margin-top:0;">🔄 מעבר לעיצוב החדש</button>
             <button class="btn bs" id="btn-export-data" style="margin-top:0;">⬇ גיבוי / ייצוא כל הנתונים (JSON)</button>
             <button class="btn bs" id="pwa-install-btn" style="display:none;">📲 הוסף למסך הבית</button>
             <div id="pwa-ios-tip" style="display:none;background:var(--g50);border:1px solid var(--g200);border-radius:var(--rmd);padding:10px 12px;font-size:12px;color:var(--g700);line-height:1.6;">📱 <b>אייפון:</b> לחץ שיתוף ↗ ← "הוסף למסך הבית"</div>
@@ -4920,5 +5399,459 @@ document.addEventListener('DOMContentLoaded',function(){
   if(isIOS&&!isStandalone){document.getElementById('pwa-ios-tip').style.display='block';}
 });
 </script>
+<script>if(NEWLOOK){
+/* ===== New look: views. Runs after the app's own script and reuses its functions for every
+   rule, calculation and save (addAppointment, mkPaid, delAppt, openTreatFlow, ...). ===== */
+(function(){
+var $=function(i){return document.getElementById(i);};
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+var esc=naEsc;
+var P={
+cal:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+calplus:'<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 13.5v5M9.5 16h5"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+sliders:'<path d="M21 5h-7M10 5H3M21 12h-9M8 12H3M21 19h-5M12 19H3M14 3v4M8 10v4M16 17v4"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',
+more:'<g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></g>',
+left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+wa:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 8.7c-.3 3.3 2.8 6.4 6.2 6.3l.8-1.700-2.100-1-.9.8c-.9-.4-1.600-1.100-2-2l.8-.9-1-2.100z"/>',
+play:'<path d="m7 4 13 8-13 8z" fill="currentColor"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+glass:'<path d="M5 3h14M5 21h14M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+warn:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>',
+file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>',
+clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/>',
+repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/>',
+note:'<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+bars:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+pie:'<path d="M21 12a1 1 0 0 0 1-1 10 10 0 0 0-9-9 1 1 0 0 0-1 1v8a1 1 0 0 0 1 1z"/><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/>',
+coins:'<circle cx="8.5" cy="8.5" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18"/>',
+baby:'<path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.600 0 2 2 0 0 1 0-3.600A9 9 0 0 1 12 3c2 0 3.500 1.100 3.500 2.500s-.9 2.500-2 2.500c-.8 0-1.500-.4-1.500-1"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+eraser:'<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21M22 21H7M5 11l9 9"/>',
+trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ul:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+mob:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/>',
+receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+health:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.800 0-3 .5-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7Z"/><path d="M3.200 12h6.300l.5-1 2 4.500 2-7 1.500 3.500h5.300"/>',
+pill:'<path d="m10.5 20.5 10-10a4.950 4.950 0 1 0-7-7l-10 10a4.950 4.950 0 1 0 7 7ZM8.5 8.5l7 7"/>',
+mail:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-9 5.7a1.900 1.900 0 0 1-2 0L2 7"/>',
+leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.500-4.800 10-10 10Z"/><path d="M2 21c0-3 1.900-5.400 5.100-6C9.500 14.500 12 13 13 12"/>',
+trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M8 22h8M12 15v7M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+star:'<path d="m12 2.5 2.9 6 6.6.9-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.9z"/>',
+flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.400-.5-2-1-3-1.100-2.100-.2-4.100 2-6 .5 2.500 2 4.900 4 6.500s3 3.500 3 5.500a7 7 0 1 1-14 0c0-1.200.4-2.300 1-3a2.500 2.500 0 0 0 2.500 2.500z"/>',
+exit:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+save:'<path d="M15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"/><path d="M17 21v-7H7v7M7 3v5h7"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+flask:'<path d="M9 2h6M10 2v7L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9V2M7.5 15h9"/>'
+};
+function ic(n){return '<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+P[n]+'</svg></i>';}
+function desk(){return window.innerWidth>=900;}
+
+/* ---------- dates and numbers ---------- */
+function dm(ds){var p=ds.split('-');return (+p[2])+'.'+(+p[1]);}
+function dayName(ds){return DFL[sToD(ds).getDay()];}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+function rel(ds){return ds===todayStr()?'היום':ds===dstr(addDays(ltoday(),1))?'מחר':'';}
+function longDay(ds){var r=rel(ds);return (r?r+', ':'')+dayName(ds)+' '+dm(ds);}
+function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes();}
+function money(n){return '₪'+n.toLocaleString();}
+function debtOf(p){return (p&&p.treatments||[]).filter(function(t){return !t.paid;}).reduce(function(s,t){return s+(t.amount||0);},0);}
+function serOn(p){return !!(p&&p.treatType==='series'&&p.series&&p.series.active!==false);}
+function byTime(a,b){return String(a.date||'').localeCompare(String(b.date||''))||String(a.time||'').localeCompare(String(b.time||''));}
+function nm(p){return String((p&&p.name)||'ללא שם');}
+function dates(p){return (p.treatments||[]).map(function(t){return t.date;}).filter(Boolean).sort();}
+function isDay(x){return /^\d{4}-\d\d-\d\d$/.test(x);}
+function nextMap(){ // patient id -> nearest future appointment, in one pass
+  var t=todayStr(),m=nowMin(),o={};
+  (window.apts||[]).forEach(function(a){
+    if(!isDay(a.date)||a.date<t||(a.date===t&&hmToMin(a.time)<=m))return;
+    var k=String(a.patientId);if(!o[k]||byTime(a,o[k])<0)o[k]=a;});
+  return o;
+}
+function nextAppt(pid){return nextMap()[String(pid)];}
+
+/* ---------- emoji become line icons, and 2026-12-07 becomes 7.12.26, wherever the app writes text ---------- */
+var EM={'⚙':'sliders','🔁':'repeat','🔄':'repeat','📋':'clip','📝':'note','🛠':'wrench','📅':'cal','💬':'msg','🔔':'bell','👤':'user','👶':'baby','🧹':'eraser','👥':'users','✅':'check','⬇':'dl','⬆':'ul','📲':'mob','📱':'mob','🎯':'target','📈':'trend','📊':'bars','🔎':'search','💰':'coins','🪙':'coins','⏰':'clock','🧩':'pie','👑':'star','💡':'bulb','✏':'pencil','✎':'pencil','✓':'check','✕':'x','▶':'play','⚠':'warn','📄':'file','📞':'phone','✉':'mail','🏥':'health','💊':'pill','🌿':'leaf','🏆':'trophy','🎉':'star','🔥':'flame','🧪':'flask','💾':'save','↩':'undo','🧾':'receipt','ℹ':'info','🚻':'users','＋':'plus'};
+var MED=['🥇','🥈','🥉'];
+var ERE=new RegExp('('+Object.keys(EM).concat(MED,['🟩']).join('|')+')\\uFE0F?','u');
+function swapText(n){
+  var pa=n.parentElement;if(!pa||pa.closest('script,style,textarea,select,.ic,[style*="pre-wrap"]'))return;
+  var t=n.data,t2=t.replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g,function(_,y,m,d){return (+d)+'.'+(+m)+'.'+y.slice(2);});
+  if(t2!==t){n.data=t2;t=t2;}
+  var btn=pa.closest('button,.alink,.opn'),lead=btn&&/^\s*\+\s/.test(t),arrow=btn&&/[←›]\s*$/.test(t);
+  if(!ERE.test(t)&&!lead&&!arrow)return;
+  if(lead)t=t.replace(/^\s*\+\s*/,'＋');
+  if(arrow)t=t.replace(/\s*[←›]\s*$/,'');
+  var f=document.createDocumentFragment();
+  function icon(k){var i=el('span','',ic(k)).firstChild;i.classList.add('sw');f.appendChild(i);}
+  t.split(ERE).forEach(function(s){
+    if(!s)return;
+    if(EM[s])icon(EM[s]);
+    else if(MED.indexOf(s)>=0)f.appendChild(el('span','medal m'+(MED.indexOf(s)+1),String(MED.indexOf(s)+1)));
+    else if(s==='🟩')f.appendChild(el('span','sq'));
+    else f.appendChild(document.createTextNode(s));
+  });
+  if(arrow)icon('left');
+  n.parentNode.replaceChild(f,n);
+}
+function sweep(root){
+  if(root.nodeType===3){swapText(root);return;}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|SELECT)$/.test(root.tagName))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);
+  a.forEach(function(x){if(x.parentNode)swapText(x);});
+}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData'){if(m.target.parentNode)swapText(m.target);}else m.addedNodes.forEach(function(x){if(x.parentNode)sweep(x);});});})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
+
+/* ---------- actions menu: bottom sheet on phones, popover on computers ---------- */
+function menu(anchor,head,items){
+  var ov=el('div','nl-menu-ov'),bx=el('div','nl-menu');bx.setAttribute('role','menu');
+  if(head)bx.appendChild(el('div','nl-menu-t',head));
+  function close(back){ov.remove();document.removeEventListener('keydown',key);if(back)anchor.focus();}
+  function key(e){if(e.key==='Escape')close(true);}
+  items.filter(Boolean).forEach(function(it){
+    var b=el('button','nl-mi'+(it.red?' red':''),ic(it.ic)+'<span>'+it.t+'</span>');b.setAttribute('role','menuitem');
+    b.onclick=function(e){e.stopPropagation();close();it.f();};bx.appendChild(b);
+  });
+  ov.appendChild(bx);document.body.appendChild(ov);
+  ov.onclick=function(e){e.stopPropagation();if(e.target===ov)close(true);};
+  document.addEventListener('keydown',key);
+  if(desk()){
+    var r=anchor.getBoundingClientRect();ov.classList.add('pop');
+    bx.style.top=Math.max(8,Math.min(r.bottom+4,innerHeight-bx.offsetHeight-8))+'px';
+    bx.style.left=Math.max(8,Math.min(r.left,innerWidth-bx.offsetWidth-8))+'px';
+  }
+  bx.querySelector('button').focus({preventScroll:true});
+}
+
+/* ---------- frame: header, main column, navigation ---------- */
+var mv=$('mview'),screens=mv.querySelector('.screens'),main=el('div','nl-main');
+mv.insertBefore(main,screens);main.appendChild($('abar'));main.appendChild(screens);
+var nav=mv.querySelector('.bnav');
+[['nav-cal','cal'],['nav-pts','users'],['nav-dbt','wallet'],['nav-set','sliders']].forEach(function(x){
+  var b=$(x[0]);b.innerHTML=ic(x[1])+'<span>'+b.textContent.trim()+'</span>';});
+var plus=el('button','nl-plus',ic('plus'));plus.setAttribute('aria-label','הוספה');plus.setAttribute('aria-expanded','false');plus.onclick=function(){addMenu();};
+nav.insertBefore(plus,$('nav-dbt'));
+$('qb-appt').innerHTML=ic('plus')+'קביעת תור';$('qb-pt').innerHTML=ic('userplus')+'מטופל חדש';
+var so=$('hb-signout');so.removeAttribute('style');so.innerHTML=ic('exit');so.title='יציאה';so.setAttribute('aria-label','יציאה');
+var ver=(mv.querySelector('.htitle span')||{}).textContent||'';
+var acct=el('div','nl-acct'),who=el('div','nl-who');
+who.appendChild($('uname'));who.appendChild(mv.querySelector('.stbar'));
+acct.appendChild(who);acct.appendChild(so);mv.querySelector('.hdr').appendChild(acct);
+
+/* ---------- the + button: everything that can be added, in one place ---------- */
+function addMenu(){
+  var open=document.querySelector('.nl-add');if(open){open.close();return;}
+  var ov=el('div','nl-add'),bx=el('div','nl-add-b');bx.setAttribute('role','menu');
+  function key(e){if(e.key==='Escape')ov.close(true);}
+  ov.close=function(back){ov.remove();document.body.classList.remove('adding');plus.setAttribute('aria-expanded','false');document.removeEventListener('keydown',key);if(back)plus.focus();};
+  [['calplus','קביעת תור','למטופל קיים או חדש',function(){openNewAppt();}],
+   ['userplus','מטופל חדש','פתיחת כרטיס',function(){showScreen('new-patient');}],
+   ['clip','רישום טיפול','תיעוד טיפול שכבר היה',function(){pickPatient('למי לרשום טיפול?',openAddTreatmentManual);}]].forEach(function(x){
+    var b=el('button','',ic(x[0])+'<span><b>'+x[1]+'</b><small>'+x[2]+'</small></span>');b.setAttribute('role','menuitem');
+    b.onclick=function(){ov.close();x[3]();};bx.appendChild(b);});
+  ov.appendChild(bx);ov.onclick=function(e){if(e.target===ov)ov.close(true);};
+  mv.appendChild(ov);document.body.classList.add('adding');plus.setAttribute('aria-expanded','true');
+  document.addEventListener('keydown',key);bx.querySelector('button').focus({preventScroll:true});
+}
+// choose a patient by typing, then carry on
+function pickPatient(head,then){
+  var ov=el('div','nl-menu-ov nl-pick'),bx=el('div','nl-menu');
+  bx.innerHTML='<div class="nl-menu-t">'+head+'</div><div class="swrap">'+ic('search').replace('<i class="ic" aria-hidden="true">','').replace('</i>','')+'<input class="si" type="text" placeholder="חיפוש לפי שם או טלפון" autocomplete="off" aria-label="חיפוש מטופל"></div><div class="nl-pl"></div>';
+  var i=bx.querySelector('input'),l=bx.querySelector('.nl-pl');
+  function draw(){
+    var q=naNorm(i.value);l.innerHTML='';
+    (window.pts||[]).map(function(p){return {p:p,s:naScore(p,q)};}).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s||String(a.p.name).localeCompare(String(b.p.name),'he');}).forEach(function(x){
+      var b=el('button','nl-p','<div class="pav '+avCls(x.p)+'">'+esc(String(x.p.name||'?').charAt(0))+'</div><div class="who"><div class="nm">'+esc(x.p.name)+'</div><div class="mt">'+esc(x.p.problem||'')+'</div></div>');
+      b.onclick=function(){ov.remove();then(x.p.id);};l.appendChild(b);});
+    if(!l.children.length)l.innerHTML='<div class="nl-empty">לא נמצא מטופל מתאים</div>';
+  }
+  i.oninput=draw;draw();ov.appendChild(bx);ov.onclick=function(e){if(e.target===ov)ov.remove();};
+  ov.onkeydown=function(e){if(e.key==='Escape')ov.remove();};
+  document.body.appendChild(ov);i.focus();
+}
+
+/* ---------- screen titles ---------- */
+function title(id,t){var h=el('div','nl-h','<h1>'+t+'</h1>');var s=$(id);s.insertBefore(h,s.firstChild);return h;}
+var hPts=title('screen-patients','מטופלים <small id="nl-ptn"></small>');
+title('screen-debts','כספים');title('screen-settings','הגדרות');
+[['screen-new-appointment','קביעת תור'],['screen-new-patient','מטופל חדש'],['screen-edit-patient','עריכת מטופל'],['screen-add-series-type','סוג סדרה חדש']].forEach(function(x){
+  var s=$(x[0]),b=s.querySelector('.bbtn'),c=s.querySelector('.card>.ct');if(c)c.remove();
+  b.innerHTML=ic('right');b.setAttribute('aria-label','חזרה');
+  var h=el('div','nl-h back');s.insertBefore(h,s.firstChild);h.appendChild(b);h.appendChild(el('h1','',x[1]));
+});
+['back-pfile','back-edit-form'].forEach(function(x){$(x).innerHTML=ic('right')+'חזרה';});
+// the patients import sits with the other data tools, in settings
+var imp=$('screen-patients').querySelector('[onclick="openImportPatients()"]'),tools=$('btn-export-data');
+var impRow=imp.parentNode;imp.removeAttribute('style');imp.className='btn bs';imp.style.marginTop='0';tools.parentNode.insertBefore(imp,tools);impRow.remove();
+var vv=el('div','nl-ver');$('screen-settings').appendChild(vv);
+
+/* ---------- calendar ---------- */
+var view='day';try{view=localStorage.getItem('nl_view')||'day';}catch(e){}
+var cs=$('screen-calendar'),cal=el('div','nl-cal');
+cal.innerHTML='<div class="nl-h nl-calh"><div class="g"><h1 id="nl-t"></h1><p id="nl-s"></p></div><button class="nl-btn" id="nl-today">היום</button>'+
+  '<div class="nl-seg" role="tablist"><button data-v="day">יום</button><button data-v="week">שבוע</button><button data-v="month">חודש</button></div></div>'+
+  '<div class="nl-cols"><div class="nl-a"><div id="nl-strip"></div><div id="nl-grid"></div><div id="nl-dh"></div><div id="nl-list"></div><div id="nl-acts"></div><div id="nl-next"></div></div>'+
+  '<div class="nl-b"><div class="card" id="nl-mini"></div><div id="nl-todo"></div><div class="card" id="nl-debts"></div></div></div>';
+var oldCal=cs.firstElementChild;oldCal.style.display='none';cs.appendChild(cal);
+$('nl-grid').appendChild(oldCal.querySelector('.calh'));$('nl-grid').appendChild($('calbody'));
+$('cal-prev').innerHTML=ic('right');$('cal-prev').setAttribute('aria-label','הקודם');
+$('cal-next').innerHTML=ic('left');$('cal-next').setAttribute('aria-label','הבא');
+$('dpadd-btn').innerHTML=ic('calplus')+'תור ביום הזה';$('dpedit-hours-btn').innerHTML=ic('clock')+'שעות היום';
+$('dpadd-btn').className=$('dpedit-hours-btn').className='nl-btn';$('dpedit-hours-btn').removeAttribute('style');
+$('nl-acts').appendChild($('dpadd-btn'));$('nl-acts').appendChild($('dpedit-hours-btn'));
+cal.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){
+  view=b.dataset.v;try{localStorage.setItem('nl_view',view);}catch(e){}
+  navDate=new Date(selDate);renderCal();cs.scrollTop=0;};});
+$('nl-today').onclick=function(){selDate=ltoday();navDate=ltoday();renderCal();};
+
+function apRow(a){
+  var ds=a.date,ts=todayStr(),p=findP(a.patientId),m=nowMin(),cdur=parseInt((window.appCfg||{}).duration||60);
+  var s=hmToMin(a.time),past=ds<ts||(ds===ts&&m>=s+cdur),now=ds===ts&&m>=s&&m<s+cdur,soon=ds===ts&&m<s&&s-m<=60;
+  var t=(p&&p.treatments||[]).find(function(x){return x.date===ds;});
+  var doc=t&&(t.done||t.found||t.tcs||(t.intakeData&&Object.values(t.intakeData).some(function(v){return v&&v.trim();})));
+  var d=debtOf(p),bits=[],pid=String(a.patientId),aid=String(a.id);
+  if(p&&p.problem)bits.push(esc(p.problem));
+  if(!t&&p){if(serOn(p))bits.push('סדרה, טיפול '+((p.series.used||0)+1)+' מתוך '+p.series.count);else if(!(p.treatments||[]).length)bits.push('טיפול ראשון');}
+  var r=el('div','nl-ap'+(now?' now':past?' past':soon?' soon':''));
+  r.innerHTML='<div class="tm"><b>'+esc(a.time||'')+'</b><small>'+(now?'עכשיו':soon?'בעוד '+(s-m)+' דק׳':'עד '+minToHM(s+(parseInt(a.duration)||cdur)))+'</small></div>'+
+    '<div class="pav '+avCls(p)+' nl-desk">'+esc(p?nm(p).charAt(0):'?')+'</div>'+
+    '<div class="who"><button class="nm">'+esc(p?nm(p):'מטופל שנמחק')+(p&&p.patType==='baby'?' '+ic('baby'):'')+'</button><div class="mt">'+bits.join(' · ')+'</div>'+
+    (d||doc?'<div class="tg">'+(doc?'<span class="t-ok">'+ic('check')+'תועד</span>':'')+(d?'<span class="t-debt">חוב '+money(d)+'</span>':'')+'</div>':'')+
+    (a.notes?'<div class="nt">'+ic('note')+esc(a.notes)+'</div>':'')+'</div>';
+  function treat(){openTreatFlow(pid,aid);}
+  var go=el('button',now?'nl-go':'nl-ib',now?ic(doc?'file':'play')+(doc?'פתיחת התיעוד':'התחלת טיפול'):ic(past||doc?'file':'play'));
+  if(!now){go.title=past?'הצגת הטיפול':'התחלת טיפול';go.setAttribute('aria-label',go.title);}
+  var mo=el('button','nl-ib mo',ic('more'));mo.setAttribute('aria-label','פעולות נוספות');
+  go.onclick=function(e){e.stopPropagation();treat();};
+  mo.onclick=function(e){e.stopPropagation();menu(mo,(p?esc(nm(p))+', ':'')+esc(a.time||''),[
+    {ic:past?'file':'play',t:past?'הצגת הטיפול':'התחלת טיפול',f:treat},
+    past?null:{ic:'clock',t:'שינוי תאריך, שעה או משך',f:function(){editApptTime(aid);}},
+    p?{ic:'user',t:'כרטיס מטופל',f:function(){openPatient(pid);}}:null,
+    p&&p.phone?{ic:'wa',t:'הודעת וואטסאפ',f:function(){openWaMenu(p.id);}}:null,
+    {ic:'trash',t:'ביטול התור',red:1,f:function(){delAppt(aid,pid);}}]);};
+  if(now){r.appendChild(mo);r.appendChild(go);}else{r.appendChild(go);r.appendChild(mo);}
+  r.onclick=function(){if(p)openPatient(pid);};
+  return r;
+}
+function dayList(box,ds){
+  box.innerHTML='';
+  var l=(adMap()[ds]||[]).slice().sort(byTime);
+  if(!l.length)box.appendChild(el('div','nl-empty',ic('cal')+(ds<todayStr()?'לא היו תורים ביום הזה':'אין תורים ביום הזה')));
+  l.forEach(function(a){box.appendChild(apRow(a));});return l;
+}
+function go(ds){selDate=sToD(ds);navDate=new Date(selDate);renderCal();}
+function dots(n){return '<i>'+'<s></s>'.repeat(Math.min(3,n))+'</i>';}
+function strip(){
+  var s=addDays(selDate,-selDate.getDay()),ad=adMap(),ts=todayStr(),ss=dstr(selDate),h='',b=$('nl-strip');
+  for(var i=0;i<7;i++){var k=dstr(addDays(s,i)),n=(ad[k]||[]).length;
+    h+='<button data-ds="'+k+'" class="'+(k===ss?'sel ':'')+(k===ts?'tod ':'')+(k<ts?'old':'')+'" aria-label="'+DFL[i]+' '+dm(k)+', '+n+' תורים"><span>'+DS[i]+'</span><b>'+(+k.slice(8))+'</b>'+dots(n)+'</button>';}
+  b.innerHTML='<button class="ar" aria-label="שבוע קודם">'+ic('right')+'</button>'+h+'<button class="ar" aria-label="שבוע הבא">'+ic('left')+'</button>';
+  function wk(n){selDate=addDays(selDate,7*n);navDate=new Date(selDate);renderCal();}
+  var ar=b.querySelectorAll('.ar');ar[0].onclick=function(){wk(-1);};ar[1].onclick=function(){wk(1);};
+  wireDays(b);
+  var x0=null;b.ontouchstart=function(e){x0=e.touches[0].clientX;};
+  b.ontouchend=function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)wk(dx>0?1:-1);};
+}
+function grid(big){
+  var y=navDate.getFullYear(),m=navDate.getMonth(),f=new Date(y,m,1),s=new Date(y,m,1-f.getDay()),ad=adMap(),ts=todayStr(),ss=dstr(selDate);
+  var weeks=Math.ceil((f.getDay()+new Date(y,m+1,0).getDate())/7),h='<div class="nl-mg'+(big?' big':'')+'">'+(big?DFL:DS).map(function(d){return '<div class="h">'+d+'</div>';}).join('');
+  for(var i=0;i<weeks*7;i++){var d=addDays(s,i),k=dstr(d),l=(ad[k]||[]).slice().sort(byTime);
+    h+='<button data-ds="'+k+'" class="'+(d.getMonth()!==m?'oth ':'')+(k===ss?'sel ':'')+(k===ts?'tod ':'')+(k<ts?'old':'')+'" aria-label="'+dm(k)+', '+l.length+' תורים"><b>'+d.getDate()+'</b>';
+    if(big)h+=l.slice(0,3).map(function(a){var p=findP(a.patientId);return '<span class="e'+(debtOf(p)?' db':'')+'" title="'+a.time+'"><u>'+a.time+' </u>'+esc(p?p.name:'')+'</span>';}).join('')+(l.length>3?'<span class="mr">ועוד '+(l.length-3)+'</span>':'');
+    else if(l.length)h+='<i class="'+(l.some(function(a){return debtOf(findP(a.patientId));})?'db':'')+'">'+l.length+'</i>';
+    h+='</button>';}
+  return h+'</div>';
+}
+function wireDays(b){b.querySelectorAll('[data-ds]').forEach(function(x){x.onclick=function(){go(x.dataset.ds);};});}
+function debtsCard(){
+  var l=(window.pts||[]).map(function(p){return {p:p,d:debtOf(p)};}).filter(function(x){return x.d;}).sort(function(a,b){return b.d-a.d;}),b=$('nl-debts');
+  b.style.display=l.length?'':'none';if(!l.length)return;
+  b.innerHTML='<button class="hd"><span>'+ic('wallet')+'חובות פתוחים</span><b>'+money(l.reduce(function(s,x){return s+x.d;},0))+'</b></button>'+
+    l.slice(0,5).map(function(x){return '<button class="rw" data-p="'+esc(x.p.id)+'"><span>'+esc(x.p.name)+'</span><span>'+money(x.d)+'</span></button>';}).join('')+
+    (l.length>5?'<button class="rw al"><span>כל החובות ('+l.length+')</span>'+ic('left')+'</button>':'');
+  b.querySelectorAll('.hd,.al').forEach(function(x){x.onclick=function(){showScreen('debts');};});
+  b.querySelectorAll('[data-p]').forEach(function(x){x.onclick=function(){openPatient(x.dataset.p);};});
+}
+function count(n,tail){return (n===1?'תור אחד':n+' תורים')+(tail||'');}
+var coreWeek=renderWeek;
+renderCal=function(){
+  var ds=dstr(selDate),ts=todayStr();
+  calView=view==='week'?'week':'month';cal.dataset.v=view;
+  cal.querySelectorAll('[data-v]').forEach(function(b){var o=b.dataset.v===view;b.classList.toggle('on',o);b.setAttribute('aria-selected',o);});
+  if(view==='week'){
+    coreWeek();
+    var s0=addDays(navDate,-navDate.getDay()),w=dstr(s0),w2=dstr(addDays(s0,6)),cur=ts>=w&&ts<=w2;
+    $('nl-t').textContent='יומן שבועי';
+    $('nl-s').textContent=count((window.apts||[]).filter(function(a){return a.date>=w&&a.date<=w2;}).length);
+    $('nl-today').style.display=cur?'none':'';return;
+  }
+  var mname=HM[navDate.getMonth()]+' '+navDate.getFullYear();$('calt').textContent=mname;
+  var l=dayList($('nl-list'),ds),up=ds===ts?l.filter(function(a){return hmToMin(a.time)>nowMin();})[0]:null;
+  var sub=l.length?count(l.length,up?', הבא ב-'+up.time:ds===ts?', אין עוד תורים היום':''):'אין תורים';
+  if(view==='month'){
+    var mk=dstr(navDate).slice(0,7);
+    $('nl-t').textContent='יומן חודשי';$('nl-s').textContent=count((window.apts||[]).filter(function(a){return String(a.date||'').slice(0,7)===mk;}).length,' החודש');
+    $('calbody').innerHTML=grid(desk());wireDays($('calbody'));
+    $('nl-dh').innerHTML='<h2>'+longDay(ds)+'</h2><p>'+sub+'</p>';
+  }else{$('nl-t').textContent=longDay(ds);$('nl-s').textContent=sub;strip();$('nl-dh').innerHTML='';}
+  $('nl-today').style.display=ds===ts&&(view==='day'||mk===ts.slice(0,7))?'none':'';
+  $('nl-mini').innerHTML='<div class="mh"><button aria-label="חודש קודם">'+ic('right')+'</button><b>'+mname+'</b><button aria-label="חודש הבא">'+ic('left')+'</button></div>'+grid(false);
+  wireDays($('nl-mini'));var mb=$('nl-mini').querySelectorAll('.mh button');
+  mb[0].onclick=function(){navCal(-1);};mb[1].onclick=function(){navCal(1);};
+  $('dpadd-btn').style.display=ds<ts||!getSlots(ds).length?'none':'';$('dpedit-hours-btn').style.display=ds<ts?'none':'';
+  $('dpedit-hours-btn').classList.toggle('on',!!((window.appCfg||{}).scheduleOverrides||{})[ds]);
+  var nx=$('nl-next');nx.innerHTML='';
+  if(view==='day'&&ds===ts){var k=Object.keys(adMap()).filter(function(x){return isDay(x)&&x>ts;}).sort()[0];
+    if(k){nx.appendChild(el('h2','',longDay(k)));var bx=el('div');nx.appendChild(bx);dayList(bx,k);}}
+  debtsCard();
+};
+setView=function(v){view=v==='week'?'week':'month';renderCal();};
+
+/* ---------- alerts: a new booking stays on top of every screen, the rest sits in the calendar ---------- */
+var coreAlerts=renderAlerts;
+renderAlerts=function(){
+  coreAlerts();var td=$('nl-todo');td.innerHTML='';
+  $('abar').querySelectorAll('.arow:not(.booking)').forEach(function(r){
+    td.appendChild(r);
+    if(!r.id){r.style.cursor='pointer';r.onclick=function(e){if(!e.target.closest('.alink'))r.querySelector('.alink').click();};}
+  });
+  $('nav-cal').classList.toggle('dot',!!td.querySelector('.red'));
+};
+
+/* ---------- patients ---------- */
+var flt='all',chips=el('div','nl-chips');$('screen-patients').insertBefore(chips,$('plist').parentNode);
+renderPatients=function(filter){
+  filter=String(filter==null?$('pt-search').value:filter).trim();
+  var all=window.pts||[],q=naNorm(filter),nx=nextMap(),F={all:['הכול',function(){return true;}],debt:['עם חוב',debtOf],ser:['בסדרה',serOn],baby:['תינוקות',function(p){return p.patType==='baby';}],nonext:['ללא תור עתידי',function(p){return !nx[String(p.id)];}]};
+  $('nl-ptn').textContent=all.length||'';
+  chips.innerHTML=Object.keys(F).map(function(k){return '<button class="chip'+(flt===k?' active':'')+'" data-f="'+k+'">'+F[k][0]+(k==='all'?'':' <small>'+all.filter(F[k][1]).length+'</small>')+'</button>';}).join('');
+  chips.querySelectorAll('button').forEach(function(b){b.onclick=function(){flt=b.dataset.f;renderPatients();};});
+  var l=all.filter(function(p){return F[flt][1](p)&&(!filter||String(p.name||'').includes(filter)||(p.phone&&p.phone.includes(filter))||naScore(p,q)>0);})
+    .sort(function(a,b){return nm(a).localeCompare(nm(b),'he');}),box=$('plist');
+  box.innerHTML=l.length?'':'<div class="nl-empty">'+ic('search')+'לא נמצאו מטופלים</div>';
+  l.forEach(function(p){
+    var d=debtOf(p),n=nx[String(p.id)],tr=dates(p),last=tr[tr.length-1],u=p.series?p.series.used||0:0;
+    var when=n?(rel(n.date)?'<b>'+rel(n.date)+' '+n.time+'</b>':'תור ב-'+dm(n.date)):last?'<span class="q">טופל ב-'+dm(last)+'</span>':'<span class="q">טרם טופל</span>';
+    var r=el('button','nl-p','<div class="pav '+avCls(p)+'">'+esc(nm(p).charAt(0))+'</div><div class="who"><div class="nm">'+esc(nm(p))+(p.patType==='baby'?' '+ic('baby'):'')+'</div><div class="mt">'+esc(p.problem||'')+(serOn(p)?'<span class="nl-mob"> · סדרה '+u+'/'+p.series.count+'</span>':'')+'</div></div>'+
+      '<div class="ph nl-desk" dir="ltr">'+esc(p.phone||'')+'</div><div class="sr nl-desk">'+(serOn(p)?'<span>סדרה '+u+'/'+p.series.count+'</span><u><u style="width:'+Math.round(u/Math.max(1,p.series.count)*100)+'%"></u></u>':'')+'</div>'+
+      '<div class="en"><div>'+when+'</div>'+(d?'<div class="t-debt">חוב '+money(d)+'</div>':'')+'</div>');
+    r.onclick=function(){openPatient(p.id);};box.appendChild(r);
+  });
+};
+
+/* ---------- patient file ---------- */
+var tab='t',tabPid=null,corePatient=openPatient;
+openPatient=function(id){
+  corePatient(id);id=String(id);var p=findP(id);if(!p)return;
+  if(tabPid!==id){tab='t';tabPid=id;}
+  var f=$('pfile'),kids=[].slice.call(f.children),info=f.querySelector('.pfh').parentNode,hist=f.querySelector('.pf-history');
+  var ap=kids.filter(function(c){var t=c.querySelector(':scope>.ct');return t&&t.textContent==='תורים';})[0];
+  var ser=kids.filter(function(c){return c.classList.contains('card')&&c!==info&&c!==hist&&c!==ap;})[0];
+  var rec=kids.filter(function(c){return c.classList.contains('bgcal');})[0];
+  var rem=f.querySelector(':scope>div:not(.card) .pbtn')||document.querySelector('#fpat .fpat-row button');
+  var d=debtOf(p),un=(p.treatments||[]).filter(function(t){return !t.paid;}).length,n=nextAppt(id),today=(window.apts||[]).filter(function(a){return String(a.patientId)===id&&a.date===todayStr();})[0];
+  var hc=(p.healthConditions||[]).concat(p.healthOther?[p.healthOther]:[]).concat(p.takingMedication===true?['תרופות: '+(p.medications||'כן')]:[]).concat(p.recentSurgeries===true?['ניתוח או אשפוז: '+(p.surgeryDetails||'כן')]:[]);
+  var top=el('div','nl-ptop');
+  top.innerHTML='<div class="nl-ph"><div class="pav '+avCls(p)+'">'+esc(nm(p).charAt(0))+'</div><div class="g"><h1>'+esc(nm(p))+(p.patType==='baby'?' '+ic('baby'):'')+'</h1><p>'+[p.age?'גיל '+esc(p.age):'',esc(p.problem||'')].filter(Boolean).join(' · ')+'</p></div><button class="nl-ib" data-a="edit" aria-label="עריכת פרטים" title="עריכת פרטים">'+ic('pencil')+'</button></div>'+
+    '<div class="nl-qa"><button data-a="appt">'+ic('calplus')+'קביעת תור</button><button data-a="wa">'+ic('wa')+'וואטסאפ</button><button data-a="call">'+ic('phone')+'חיוג</button><button data-a="tr">'+ic('clip')+(today?'טיפול היום':'טיפול חדש')+'</button></div>'+
+    '<div class="nl-sts">'+(rem?'<button class="nl-st am" data-a="rem">'+ic('warn')+'<span>יש טיפול שלא תועד</span><b>לתיעוד</b></button>':'')+
+    (hc.length?'<button class="nl-st md" data-a="info">'+ic('health')+'<span>'+esc(hc.join(' · '))+'</span></button>':'')+
+    (d?'<button class="nl-st rd" data-a="pay">'+ic('wallet')+'<span>חוב פתוח <strong>'+money(d)+'</strong>, '+(un===1?'טיפול אחד':un+' טיפולים')+'</span><b>לתשלום</b></button>':'')+
+    '<button class="nl-st" data-a="next">'+ic('clock')+'<span>'+(n?'התור הבא: <strong>'+longDay(n.date)+', '+n.time+'</strong>':'אין תור עתידי')+'</span>'+(n?ic('left'):'<b>לקביעה</b>')+'</button></div>'+
+    '<div class="nl-tabs nl-mob" role="tablist"><button data-t="t">טיפולים ('+(p.treatments||[]).length+')</button><button data-t="a">תורים</button><button data-t="i">פרטים ורפואי</button></div>';
+  var edit=$('pf-edit-btn');info.querySelector('.pfh').style.display='none';
+  kids.forEach(function(c){if(!c.classList.contains('card')&&c!==rec)c.remove();});
+  var colA=el('div','nl-pa'),colB=el('div','nl-pb');
+  [[hist,'t'],[rec,'t'],[ap,'a'],[info,'i'],[ser,'i']].forEach(function(x){if(x[0])x[0].dataset.in=x[1];});
+  info.insertBefore(el('div','ct','פרטים ומידע רפואי'),info.firstChild);
+  if(p.phone)info.insertBefore(el('div','ir','<span class="il">טלפון</span><span class="iv"><bdi dir="ltr">'+esc(p.phone)+'</bdi></span>'),info.querySelector('.ir'));
+  colA.appendChild(hist);if(rec)colA.appendChild(rec);if(ap)colB.appendChild(ap);colB.appendChild(info);if(ser)colB.appendChild(ser);
+  f.appendChild(top);f.appendChild(colA);f.appendChild(colB);
+  function setTab(t){tab=t;f.dataset.tab=t;top.querySelectorAll('[data-t]').forEach(function(b){var o=b.dataset.t===t;b.classList.toggle('on',o);b.setAttribute('aria-selected',o);});}
+  setTab(tab);
+  top.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){setTab(b.dataset.t);};});
+  var A={edit:function(){edit.click();},appt:function(){openNewApptFor(id);},wa:function(){openWaMenu(id);},call:function(){nlCall(p);},
+    tr:function(){if(today)openTreatFlow(id,today.id);else openAddTreatmentManual(id);},rem:function(){rem.click();},
+    info:function(){setTab('i');info.scrollIntoView({block:'start',behavior:'smooth'});},
+    pay:function(){setTab('t');var b=hist.querySelectorAll('.pbtn-ac');b.forEach(function(y){y.classList.add('hi');});if(b[0])b[0].scrollIntoView({block:'center',behavior:'smooth'});},
+    next:function(){if(!n){openNewApptFor(id);return;}setTab('a');if(ap)ap.scrollIntoView({block:'nearest',behavior:'smooth'});}};
+  top.querySelectorAll('[data-a]').forEach(function(b){b.onclick=A[b.dataset.a];});
+};
+window.nlCall=function(p){if(!p.phone){alert('למטופל זה אין מספר טלפון. אפשר להוסיף דרך "עריכה".');return;}location.href='tel:'+String(p.phone).replace(/[^\d+]/g,'');};
+
+/* ---------- new appointment: same fields, same rules, easier to fill ---------- */
+var as=$('screen-new-appointment'),card=as.querySelector('.card'),fm=[].slice.call(card.querySelectorAll(':scope>.fm'));
+card.classList.add('nl-form');
+[[0,'user','מטופל'],[1,'cal','תאריך'],[2,'clock','שעה <small>מקלידים כל שעה, או בוחרים מהמוצעות</small>'],[3,'glass','משך הטיפול בדקות <small>לא חובה</small>'],[5,'note','הערות <small>לא חובה</small>']].forEach(function(x){fm[x[0]].querySelector('.fl').innerHTML=ic(x[1])+x[2];});
+var nb=$('na-new-pt-btn');nb.innerHTML=ic('userplus')+'מטופל חדש שאינו ברשימה';nb.removeAttribute('style');nb.className='nl-btn';
+var pk=el('div','nl-pk');fm[0].insertBefore(pk,$('na-ptp').nextSibling);
+var dstrip=el('div','nl-ds');fm[1].insertBefore(dstrip,$('na-dt'));
+var busy=el('div','nl-dl');fm[1].appendChild(busy);
+var sv=el('div','nl-save','<div id="nl-sum"></div>');as.appendChild(sv);
+[$('na-err'),$('btn-save-appt'),$('gcal-btn')].forEach(function(x){sv.appendChild(x);});
+$('btn-save-appt').textContent='קביעת התור';$('gcal-btn').innerHTML=ic('calplus')+'הוספה לגוגל קלנדר';
+function sumUp(){
+  var p=findP($('na-pt').value),ds=$('na-dt').value,tm=$('na-tm').value;
+  $('na-dur').placeholder=p?'ברירת מחדל: '+getTreatmentDuration(p,(p.treatments||[]).length+1)+' דק׳':'ברירת מחדל לפי סוג הטיפול';
+  $('nl-sum').innerHTML=p&&ds&&tm?'<b>'+esc(p.name)+'</b>, '+longDay(ds)+' בשעה <b>'+tm+'</b>':!p?'בחירת מטופל':!ds?'בחירת תאריך':'בחירה או הקלדה של שעה';
+  $('na-tm-hints').querySelectorAll('.na-tm-chip').forEach(function(c){c.classList.toggle('on',c.dataset.t===tm);});
+  dstrip.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b.dataset.ds===ds);});
+  var l=ds?(adMap()[ds]||[]).slice().sort(byTime):[];
+  busy.innerHTML=l.length?'<span>כבר ביומן:</span>'+l.map(function(a){var q=findP(a.patientId);return '<em>'+a.time+' '+esc(q?q.name:'')+'</em>';}).join(''):'';
+}
+function dayStrip(){
+  var h='',ad=adMap();for(var i=0;i<21;i++){var d=addDays(ltoday(),i),k=dstr(d),s=scheduleForDate(k),c=!(s&&s.active&&(s.ranges||[]).length);
+    h+='<button type="button" data-ds="'+k+'" class="'+(c?'cl':'')+'"><span>'+(i===0?'היום':i===1?'מחר':DS[d.getDay()]+'׳')+'</span><b>'+d.getDate()+'</b>'+dots((ad[k]||[]).length)+'</button>';}
+  dstrip.innerHTML=h;dstrip.querySelectorAll('button').forEach(function(b){b.onclick=function(){$('na-dt').value=b.dataset.ds;rebuildTimeSelect(b.dataset.ds);};});
+}
+var corePick=naPickPt;
+naPickPt=function(id){
+  corePick(id);var p=id?findP(id):null;as.classList.toggle('haspt',!!p);pk.innerHTML='';
+  if(p){var n=(p.treatments||[]).length+1,d=debtOf(p);
+    pk.innerHTML='<div class="pav '+avCls(p)+'">'+esc(nm(p).charAt(0))+'</div><div class="g"><b>'+esc(nm(p))+(p.patType==='baby'?' '+ic('baby'):'')+'</b><p>'+(n===1?'טיפול ראשון':'טיפול '+n)+(p.phone?' · <bdi dir="ltr">'+esc(p.phone)+'</bdi>':'')+(d?' · <span class="t-debt">חוב '+money(d)+'</span>':'')+'</p></div><button type="button" class="nl-btn">החלפה</button>';
+    pk.querySelector('button').onclick=function(){naPickPt('');$('na-pt-q').focus();};}
+  sumUp();
+};
+var coreSlots=rebuildTimeSelect;
+rebuildTimeSelect=function(ds){coreSlots(ds);sumUp();};
+$('na-tm-hints').addEventListener('click',function(){sv.classList.remove('ok');sumUp();});
+['input','change'].forEach(function(e){as.addEventListener(e,function(){sv.classList.remove('ok');sumUp();});});
+var coreNew=openNewAppt;openNewAppt=function(){dayStrip();coreNew();dstrip.scrollLeft=0;};
+var coreAt=openNewApptAt;openNewApptAt=function(ds,t){coreAt(ds,t);sumUp();var b=dstrip.querySelector('.sel');if(b)b.scrollIntoView({inline:'center',block:'nearest'});};
+var coreAdd=addAppointment;addAppointment=async function(){var n=(window.apts||[]).length;await coreAdd();sv.classList.toggle('ok',(window.apts||[]).length>n);};
+
+/* ---------- finances: an icon on each number ---------- */
+[['stat-rev','wallet'],['stat-tc','clip'],['stat-d','warn'],['stat-n','users']].forEach(function(x){var b=$(x[0]).parentNode;b.insertBefore(el('span','nl-tile '+x[0],ic(x[1])),b.firstChild);});
+
+/* ---------- which screen is open (layout hooks) ---------- */
+var coreScreen=showScreen;
+showScreen=function(n,s){coreScreen(n,s);document.body.dataset.scr=n;vv.textContent=$('uname').textContent+' · '+ver;if(n==='new-appointment')sv.classList.remove('ok');};
+$('pt-search').placeholder='חיפוש לפי שם או טלפון';
+var wide=desk();window.addEventListener('resize',function(){if(desk()!==wide){wide=desk();renderCal();}});
+document.body.dataset.scr='calendar';
+sweep($('app'));sweep($('del-ov'));
+})();
+}</script>
+<script>(function(){
+  var b=document.getElementById('btn-look');
+  if(NEWLOOK)b.textContent='🔄 חזרה לעיצוב הקודם';
+  b.onclick=function(){try{localStorage.setItem('clinic_old_look',NEWLOOK?'1':'0');}catch(e){}location.reload();};
+})();</script>
 </body>
 </html>
