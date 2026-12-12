@@ -196,7 +196,9 @@ body.hc .btn{background:#FFE94A;color:#000}body.hc header img{filter:invert(1);m
 .baby li{padding:.42em 0;border-top:1px solid #B9CCC1}.baby li:first-child{border-top:none}
 .who-for h3 a{text-underline-offset:6px;text-decoration-thickness:1.5px}
 .faq details p a{color:var(--green);font-weight:700;text-underline-offset:4px}
-.babies .hero picture img{object-position:34% 30%}
+/* this photo is dark at the top, so the menu gets its own strip and the photo starts below it */
+.babies header:not(.on):not(.open){background:var(--wall)}
+.babies .hero picture{top:78px;width:56%}.babies .hero picture img{object-position:50% 52%}
 .babies .who-for{background:#DDE8E1}.babies .who-for li{border-color:#B9CCC1}
 .steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,72px);margin-top:clamp(34px,4vw,56px)}
 .steps h3{font-size:clamp(23px,2.1vw,30px);margin-bottom:10px}.steps h3 span{color:var(--green);margin-left:.35em}
@@ -204,4 +206,4 @@ body.hc .btn{background:#FFE94A;color:#000}body.hc header img{filter:invert(1);m
 .doctor{background:var(--wall-2)}
 .doctor .wrap{display:grid;grid-template-columns:5fr 7fr;gap:40px clamp(30px,6vw,110px)}
 .doctor .big{font-size:clamp(22px,2.1vw,29px);line-height:1.5}.doctor .big+p{margin-top:22px;color:var(--soft);max-width:36em}
-@media(max-width:960px){.hands{width:62%;max-width:280px;margin:26px auto 6px}.baby .wrap,.doctor .wrap,.steps ol{grid-template-columns:1fr;gap:26px}.babies .hero picture img{object-position:40% 20%}}
+@media(max-width:960px){.hands{width:62%;max-width:280px;margin:26px auto 6px}.baby .wrap,.doctor .wrap,.steps ol{grid-template-columns:1fr;gap:26px}.babies .hero{padding-top:70px}.babies .hero picture{width:100%}.babies .hero picture img{aspect-ratio:1/1.08;object-position:50% 48%}}
