@@ -199,6 +199,7 @@ body.hc .btn{background:#FFE94A;color:#000}body.hc header img{filter:invert(1);m
 /* this photo is dark at the top, so the menu gets its own strip and the photo starts below it */
 .babies header:not(.on):not(.open){background:var(--wall)}
 .babies .hero picture{top:78px;width:56%}.babies .hero picture img{object-position:50% 52%}
+.babies .what .big~p{margin-top:20px;color:var(--soft)}
 .babies .who-for{background:#DDE8E1}.babies .who-for li{border-color:#B9CCC1}
 .steps ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,72px);margin-top:clamp(34px,4vw,56px)}
 .steps h3{font-size:clamp(23px,2.1vw,30px);margin-bottom:10px}.steps h3 span{color:var(--green);margin-left:.35em}

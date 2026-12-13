@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>קליניקה v7.1</title>
+<title>קליניקה v7.2</title>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -721,6 +721,9 @@ body [style*="font-size:13px"],body [style*="font-size: 13px"]{font-size:14.5px!
 .fl small{font-size:13.5px;color:var(--tm);margin-right:4px}
 .fi,.fsl,.ftx{font-size:16px;min-height:50px;padding:10px 14px;border:1px solid var(--bd);border-radius:14px}
 body .fi[style*="font-size"]{font-size:16px!important}
+/* iPhone gives date and time fields a fixed width of their own, wider than the window */
+input[type=date],input[type=time]{min-width:0;max-width:100%}
+@supports(-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}.fi[type=date],.fi[type=time]{display:block}input::-webkit-date-and-time-value{text-align:right;margin:0}}
 .ptp .fi{padding-left:42px}
 .ptp-list{border-radius:14px;box-shadow:0 12px 32px rgba(29,39,35,.16)}
 .ptp-row{min-height:54px}.ptp-nm{font-size:16px}.ptp-ph{font-size:14px}
@@ -931,7 +934,12 @@ body .fi[style*="font-size"]{font-size:16px!important}
 .nl-save .btn{margin-top:0}.nl-save .bgcal:not(.hidden){margin-top:9px}
 .nl-save.ok #btn-save-appt{display:none}
 .nl-save.ok #nl-sum{font-size:16px;color:var(--ts)}
-body[data-scr=new-appointment] .bnav{visibility:hidden}
+.nl-home{display:none}.nl-save.ok .nl-home{display:flex;margin-top:9px}
+/* the way back stays in view while the form scrolls */
+@media(max-width:899px){#screen-new-appointment .nl-h.back{position:sticky;top:0;z-index:41;background:var(--bg);margin:0 -16px 8px;padding:8px 16px 6px}
+  /* save stays above the menu and clear of the round button */
+  #screen-new-appointment{padding-top:0!important;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+  .nl-save{padding:9px 16px 24px}#nl-sum{margin-bottom:7px}}
 
 /* ---------- treatment ---------- */
 .tf-hdr{background:none;color:var(--tp);padding:14px 16px 12px;border-bottom:none}
@@ -1091,7 +1099,6 @@ body[data-scr=new-appointment] .bnav{visibility:hidden}
   .nl-save{position:sticky;top:0;bottom:auto;margin:0!important;border:1px solid var(--bdl);border-radius:20px;padding:22px;align-self:start}
   #nl-sum{font-size:17px;line-height:1.5;margin-bottom:16px}
   .nl-ds{margin:0 0 12px;padding:0}.nl-ds button{flex:0 0 56px}
-  body[data-scr=new-appointment] .bnav{visibility:visible}
   #na-dur{max-width:280px}
   /* finances */
   #screen-debts.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
@@ -1116,7 +1123,7 @@ body[data-scr=new-appointment] .bnav{visibility:hidden}
 <!-- Login -->
 <div id="lview" class="login-sc">
   <img src="logo_long.png" alt="Rony Osteopath D.O" style="max-width:270px;width:82%;height:auto;mix-blend-mode:multiply;margin-bottom:16px"/>
-  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v7.1</span></div>
+  <div style="font-size:20px;font-weight:800;color:var(--g700);margin-bottom:4px">קליניקה <span style="font-size:11px;font-weight:400;color:var(--tm)">v7.2</span></div>
   <div style="font-size:13px;color:var(--tm);margin-bottom:30px;line-height:1.6">ניהול מטופלים ותורים</div>
   <!-- Google Identity Services button (primary) — returns the ID token to this page directly,
        so it works on iPhone Safari without the cross-domain firebaseapp.com hop. -->
@@ -1135,7 +1142,7 @@ body[data-scr=new-appointment] .bnav{visibility:hidden}
   <div class="hdr">
     <div class="hlogo">
       <div class="hicon"><img src="icon-192.png" alt="לוגו הקליניקה"/></div>
-      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v7.1</span></div><div class="hsub" id="uname">...</div></div>
+      <div><div class="htitle">קליניקה <span style="font-size:10px;opacity:0.7;font-weight:400;">v7.2</span></div><div class="hsub" id="uname">...</div></div>
     </div>
     <div class="hacts">
       <button class="hb" id="hb-newpt"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>מטופל</button>
@@ -5805,6 +5812,7 @@ var dstrip=el('div','nl-ds');fm[1].insertBefore(dstrip,$('na-dt'));
 var busy=el('div','nl-dl');fm[1].appendChild(busy);
 var sv=el('div','nl-save','<div id="nl-sum"></div>');as.appendChild(sv);
 [$('na-err'),$('btn-save-appt'),$('gcal-btn')].forEach(function(x){sv.appendChild(x);});
+var home=el('button','btn bs nl-home',ic('cal')+'חזרה ליומן');home.type='button';home.onclick=function(){showScreen('calendar');};sv.appendChild(home);
 $('btn-save-appt').textContent='קביעת התור';$('gcal-btn').innerHTML=ic('calplus')+'הוספה לגוגל קלנדר';
 function sumUp(){
   var p=findP($('na-pt').value),ds=$('na-dt').value,tm=$('na-tm').value;

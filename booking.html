@@ -705,7 +705,7 @@ document.getElementById('btn-step-2').addEventListener('click',function(){
   var d=new Date(selDate.y,selDate.m,selDate.d);
   document.getElementById('sum-date').textContent=DFL[d.getDay()]+', '+d.getDate()+' '+HM[d.getMonth()]+' '+d.getFullYear();
   document.getElementById('sum-time').textContent=selTime;
-  document.getElementById('sum-name').textContent=name+(pType==='baby'?' (תינוק)':'');
+  document.getElementById('sum-name').textContent=name+(pType==='baby'?' (תינוק/ת)':'');
   document.getElementById('sum-age').textContent=ageNum+' שנים';
   document.getElementById('sum-phone').textContent=phone;
   if(email){
